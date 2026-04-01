@@ -112,6 +112,22 @@ export const userApi = baseApi.injectEndpoints({
             }),
             invalidatesTags: ["Auth"], // This will refetch user data automatically
         }),
+        getSpinStatus: builder.query({
+            query: (userId: number) => ({
+                url: `/user/spin/status/${userId}`,
+                method: "GET",
+            }),
+            providesTags: ["Spin"],
+        }),
+
+        performSpin: builder.mutation({
+            query: ({ userId, amount }: { userId: number; amount: number }) => ({
+                url: `/user/spin/${userId}`,
+                method: "POST",           // or PATCH if your backend uses PATCH
+                body: { amount },
+            }),
+            invalidatesTags: ["Auth", "Spin"],   // refetch user balance + spin status
+        }),
     }),
 });
 
@@ -127,4 +143,6 @@ export const {
     useMarkMysteryBoxAsSeenMutation,
     useUpdateWithdrawPasswordMutation,
     useResetCashbackMutation,
+    useGetSpinStatusQuery,
+    usePerformSpinMutation,
 } = userApi;

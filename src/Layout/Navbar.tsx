@@ -24,12 +24,17 @@ import { useGetSingleUserQuery } from "@/store/api/user/userApi";
 import AccountDetailsModal from "@/components/modal/AccountDetailsModal";
 import { TbCurrencyTaka } from "react-icons/tb";
 import CashbackRewardModal from "@/components/modal/CashbackRewardModal";
+import { PiSpinnerBallDuotone } from "react-icons/pi";
+import SpinWheelModal from "@/components/modal/SpinWheelModal";
+
+
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [, setIsMobileMenuOpen] = useState(false);
   const [openAccountModal, setOpenAccountModal] = useState(false);
   const [showCashbackModal, setShowCashbackModal] = useState(false);
+  const [showSpinModal, setShowSpinModal] = useState(false);
 
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
@@ -145,7 +150,7 @@ const Navbar = () => {
 
                       {/* Quick Actions */}
                       <div className="px-6 py-8 border-b border-gray-100">
-                        <div className="grid grid-cols-3 gap-2">
+                        <div className="grid grid-cols-4 gap-2">
                           <Link to="/cash-out" onClick={handleMenuItemClick}>
                             <QuickAction icon={<TbCurrencyTaka className="h-6 w-6" />} label="Cash Out" />
                           </Link>
@@ -154,6 +159,12 @@ const Navbar = () => {
                           </Link>
                           <Link to="#" onClick={handleAccountDetailsClick}>
                             <QuickAction icon={<CreditCard className="h-6 w-6" />} label="Account" />
+                          </Link>
+                          <Link to="#" onClick={() => {
+                            handleMenuItemClick();
+                            setShowSpinModal(true);
+                          }}>
+                            <QuickAction icon={<PiSpinnerBallDuotone className="h-6 w-6" />} label="Spin" />
                           </Link>
                         </div>
                       </div>
@@ -199,7 +210,7 @@ const Navbar = () => {
                       </div>
 
                       {/* Logout */}
-                      <div className="p-6 border-t border-gray-100 mt-auto">
+                      <div className="p-6 border-t border-gray-100 mt-auto mb-20">
                         <button
                           onClick={handleLogOut}
                           className="w-full flex items-center justify-center gap-3 py-4 text-red-600 font-medium border border-red-200 hover:bg-red-50 active:bg-red-100 rounded-2xl transition-all"
@@ -240,6 +251,11 @@ const Navbar = () => {
         open={showCashbackModal}
         onClose={() => setShowCashbackModal(false)}
         cashback={cashbackAmount}
+        userId={userId}
+      />
+      <SpinWheelModal
+        open={showSpinModal}
+        onClose={() => setShowSpinModal(false)}
         userId={userId}
       />
     </>

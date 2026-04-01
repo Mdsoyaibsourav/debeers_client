@@ -47,6 +47,7 @@
   body {
     font-family: var(--font-snpro);
     overflow-x: hidden;
+    /* background-color: #F2EAE0; */
   }
 
   /* Main app container - centered mobile layout */
@@ -55,7 +56,7 @@
     max-width: 500px;
     margin: 0 auto;
     position: relative;
-    background: white;
+    background: #F2EAE0;
   }
 
   /* Prevent body scroll when sheet or dialog is open but keep content visible */

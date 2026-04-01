@@ -134,32 +134,36 @@ const Product: React.FC = () => {
             <div className="max-w-[500px] mx-auto bg-white h-screen flex items-center justify-center">
                 <div className="text-center">
 
-                    {/* Engine Piston Loader */}
-                    <div className="flex gap-4 justify-center items-start h-20 scale-y-[-1]">
+                    {/* Modern E-commerce Loader */}
+                    <div className="relative flex justify-center mb-8">
+                        {/* Outer Ring */}
+                        <div className="w-20 h-20 border-4 border-gray-100 rounded-full"></div>
 
+                        {/* Animated Spinner */}
+                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 border-4 border-transparent border-t-teal-500 border-r-teal-500 rounded-full animate-spin"></div>
 
-                        {/* Piston 1 */}
-                        <div className="piston piston-delay-0">
-                            <div className="piston-head"></div>
-                            <div className="piston-rod"></div>
-                        </div>
-
-                        {/* Piston 2 */}
-                        <div className="piston piston-delay-1">
-                            <div className="piston-head"></div>
-                            <div className="piston-rod"></div>
-                        </div>
-
-                        {/* Piston 3 */}
-                        <div className="piston piston-delay-2">
-                            <div className="piston-head"></div>
-                            <div className="piston-rod"></div>
+                        {/* Inner Icon / Logo Placeholder */}
+                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-gradient-to-br from-teal-500 to-blue-600 rounded-2xl flex items-center justify-center shadow-lg">
+                            <span className="text-white text-2xl font-bold">M</span>
+                            {/* You can replace "M" with your Mercado logo or a shopping bag icon */}
                         </div>
                     </div>
 
-                    <p className="mt-6 text-gray-600 text-sm tracking-wide">
-                        Loading product...
+                    {/* Loading Text */}
+                    <h3 className="text-lg font-semibold text-gray-800 mb-1">
+                        Loading Products
+                    </h3>
+
+                    <p className="text-gray-500 text-sm tracking-wide">
+                        Finding the best deals for you...
                     </p>
+
+                    {/* Subtle Progress Dots */}
+                    <div className="flex justify-center gap-1.5 mt-8">
+                        <div className="w-2 h-2 bg-teal-500 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
+                        <div className="w-2 h-2 bg-teal-500 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
+                        <div className="w-2 h-2 bg-teal-500 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
+                    </div>
                 </div>
             </div>
         );

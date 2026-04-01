@@ -129,6 +129,7 @@ const Task: React.FC = () => {
     outOfBalance: user?.outOfBalance || 0,
     completedOrdersCount: user?.completedOrdersCount || 0,
     trialRoundBalance: user?.trialRoundBalance || 0,
+    level: user?.level || 0,
   };
 
   console.log(user, "aaaaayaaaat")
@@ -208,13 +209,11 @@ const Task: React.FC = () => {
       console.error("Failed to remove mystery reward:", error);
       toast.error((error as any)?.data?.message);
     }
-
-
   };
 
   if (isLoading && !userData) {
     return (
-      <div className="max-w-[500px] mx-auto bg-white h-screen flex items-center justify-center">
+      <div className="max-w-[500px] mx-auto bg-[#F2EAE0] h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900 mx-auto"></div>
           <p className="mt-4 text-gray-600">Loading...</p>

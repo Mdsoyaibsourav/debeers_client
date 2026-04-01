@@ -11,6 +11,7 @@ interface AccountDetails {
     outOfBalance: number;
     completedOrdersCount: number;
     trialRoundBalance: number;
+    level: number;
 }
 
 interface AccountDetailsModalProps {
@@ -34,6 +35,8 @@ const AccountDetailsModal: React.FC<AccountDetailsModalProps> = ({
             maximumFractionDigits: 2,
         });
 
+    console.log(data, "daddddddd")
+
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 ">
@@ -50,10 +53,10 @@ const AccountDetailsModal: React.FC<AccountDetailsModalProps> = ({
                 <div className="p-5 space-y-4">
                     {/* Full width fields */}
                     <div className="space-y-2">
-                        {/* <div>
-                            <p className="text-xs text-gray-500">Name</p>
-                            <p className="font-medium">{data.name}</p>
-                        </div> */}
+                        <div>
+                            <p className="text-lg text-black text-center font-bold">Level: <span className="font-bold text-black">{data.level}</span></p>
+
+                        </div>
 
 
                     </div>

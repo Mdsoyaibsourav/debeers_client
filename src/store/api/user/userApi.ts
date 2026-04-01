@@ -12,12 +12,7 @@ export const userApi = baseApi.injectEndpoints({
                 { type: "Auth", id: userId },
             ],
             keepUnusedDataFor: 0, // Don't cache for long periods
-            // Refetch whenever the component mounts or arguments change
-            // refetchOnMountOrArgChange: true,
-            // // Optionally refetch when window regains focus (useful for admin updates)
-            // refetchOnFocus: true,
-            // // Refetch when network reconnects
-            // refetchOnReconnect: true
+
         }),
 
         // Update selected package amount
@@ -109,6 +104,14 @@ export const userApi = baseApi.injectEndpoints({
             }),
             invalidatesTags: ["Auth"],
         }),
+        // Add inside endpoints: (builder) => ({ ... })
+        resetCashback: builder.mutation({
+            query: (userId: number) => ({
+                url: `/user/reset-cashback/${userId}`,
+                method: "PATCH",
+            }),
+            invalidatesTags: ["Auth"], // This will refetch user data automatically
+        }),
     }),
 });
 
@@ -123,4 +126,5 @@ export const {
     useGetUserUncompletedProductsQuery,
     useMarkMysteryBoxAsSeenMutation,
     useUpdateWithdrawPasswordMutation,
+    useResetCashbackMutation,
 } = userApi;

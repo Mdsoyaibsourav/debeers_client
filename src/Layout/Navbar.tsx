@@ -23,11 +23,13 @@ import { logout } from "@/store/Slices/AuthSlice/authSlice";
 import { useGetSingleUserQuery } from "@/store/api/user/userApi";
 import AccountDetailsModal from "@/components/modal/AccountDetailsModal";
 import { TbCurrencyTaka } from "react-icons/tb";
+import CashbackRewardModal from "@/components/modal/CashbackRewardModal";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [, setIsMobileMenuOpen] = useState(false);
   const [openAccountModal, setOpenAccountModal] = useState(false);
+  const [showCashbackModal, setShowCashbackModal] = useState(false);
 
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
@@ -35,6 +37,8 @@ const Navbar = () => {
 
   const token = useAppSelector((state) => state.auth.token);
   const isAuthenticated = !!token || !!localStorage.getItem("accessToken");
+
+
 
   const id = localStorage.getItem("userId");
   const userId = id ? parseInt(id) : 0;
@@ -56,7 +60,19 @@ const Navbar = () => {
     outOfBalance: user?.outOfBalance || 0,
     completedOrdersCount: user?.completedOrdersCount || 0,
     trialRoundBalance: user?.trialRoundBalance || 0,
+    level: user?.level || 0,
   };
+
+  const cashbackAmount = user?.cashback || []; // keep as array
+  const hasCashback = cashbackAmount.length > 0 && cashbackAmount.some((amt: number) => amt > 0);
+
+  useEffect(() => {
+    if (hasCashback && isAuthenticated) {
+      setShowCashbackModal(true);
+    }
+  }, [hasCashback, isAuthenticated]);
+
+  console.log(cashbackAmount, "mahimmmmmm")
 
   useEffect(() => {
     setIsOpen(false);
@@ -219,6 +235,12 @@ const Navbar = () => {
         open={openAccountModal}
         onClose={() => setOpenAccountModal(false)}
         data={accountDetailsData}
+      />
+      <CashbackRewardModal
+        open={showCashbackModal}
+        onClose={() => setShowCashbackModal(false)}
+        cashback={cashbackAmount}
+        userId={userId}
       />
     </>
   );

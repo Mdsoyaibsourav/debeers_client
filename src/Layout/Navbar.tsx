@@ -149,7 +149,7 @@ const Navbar = () => {
                       </div>
 
                       {/* Quick Actions */}
-                      <div className="px-6 py-8 border-b border-gray-100">
+                      <div className="px-6 py-4 border-b border-gray-100">
                         <div className="grid grid-cols-4 gap-2">
                           <Link to="/cash-out" onClick={handleMenuItemClick}>
                             <QuickAction icon={<TbCurrencyTaka className="h-6 w-6" />} label="Cash Out" />
@@ -170,7 +170,7 @@ const Navbar = () => {
                       </div>
 
                       {/* Menu List */}
-                      <div className="flex-1 overflow-y-auto py-3">
+                      <div className="flex-1 overflow-y-auto py-2">
                         <MenuItem
                           icon={<CreditCard className="h-5 w-5" />}
                           text="Bind Account"
@@ -210,7 +210,7 @@ const Navbar = () => {
                       </div>
 
                       {/* Logout */}
-                      <div className="p-6 border-t border-gray-100 mt-auto mb-20">
+                      <div className="p-6 border-t border-gray-100 mt-auto mb-20 md:mb-2">
                         <button
                           onClick={handleLogOut}
                           className="w-full flex items-center justify-center gap-3 py-4 text-red-600 font-medium border border-red-200 hover:bg-red-50 active:bg-red-100 rounded-2xl transition-all"

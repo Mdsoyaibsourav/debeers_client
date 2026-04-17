@@ -70,7 +70,7 @@ const MiningOrderModal: React.FC<MiningOrderModalProps> = ({ open, setOpen }) =>
 
                 {/* Title */}
                 <h2 className="text-3xl font-semibold text-gray-900 text-center mb-3 tracking-tight">
-                    Snatching Order
+                    Nova Order
                 </h2>
 
                 {/* Subtitle */}

@@ -211,9 +211,8 @@ const BindAccount = () => {
                             <option value="">Select Wallet</option>
                             <option value="bkash">bKash</option>
                             <option value="nagad">Nagad</option>
-                            <option value="rocket">Rocket</option>
-                            <option value="upay">Upay</option>
-                            <option value="Others">Others</option>
+                           
+                   
                         </select>
                     </div>
                     <div>

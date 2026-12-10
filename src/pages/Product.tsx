@@ -331,7 +331,7 @@ const Product: React.FC = () => {
                         <div className="lg:py-4 lg:px-6 py-2 px-4 bg-green-100 text-green-800 rounded-lg font-semibold text-lg text-center">
                             <div className="flex flex-col items-center">
                                 {purchaseData?.data?.mysteryboxMethod === "12x" ? (
-                                    <span>Earn Profit: <span className="lg:text-2xl text-xl">13x</span></span>
+                                    <span>Earn Profit: <span className="lg:text-2xl text-xl">12x</span></span>
                                 ) : purchaseData?.data?.mysteryboxMethod === "cash" ? (
                                     <span>Earn Profit: <span className="lg:text-2xl text-xl">Cash</span></span>
                                 ) : (

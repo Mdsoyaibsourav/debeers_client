@@ -93,7 +93,7 @@ const AccountDetailsModal: React.FC<AccountDetailsModalProps> = ({
                             </p>
                         </div>
                         <div>
-                            <p className="text-sm text-gray-700 font-bold">Learning Amount</p>
+                            <p className="text-sm text-gray-700 font-bold">Trial Amount</p>
                             <p className="font-semibold text-gray-700">{formatMoney(data?.trialRoundBalance)}</p>
                         </div>
                     </div>

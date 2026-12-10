@@ -119,10 +119,10 @@ const CashOut = () => {
 
         const withdrawAmount = Number(amount);
 
-        if (!amount || isNaN(withdrawAmount) || withdrawAmount < 500) {
-            toast.error("Minimum Cash Out is ৳500");
-            return;
-        }
+        // if (!amount || isNaN(withdrawAmount) || withdrawAmount < 500) {
+        //     toast.error("Minimum Cash Out is ৳500");
+        //     return;
+        // }
 
         if (withdrawAmount > user.userBalance) {
             toast.error("Insufficient balance");

@@ -28,6 +28,7 @@ const OrderRecord = () => {
         }
     );
 
+    console.log('completed order', completedQuery)
     const uncompletedQuery = useGetUserUncompletedProductsQuery(
         Number(userId),
         {
@@ -37,10 +38,11 @@ const OrderRecord = () => {
 
     const { data, isLoading, error } = activeTab === "completed" ? completedQuery : uncompletedQuery;
 
-    const formatDate = (dateString: string) => {
-        const date = new Date(dateString);
-        return date.toISOString().slice(0, 19).replace("T", " ");
-    };
+    // const formatDate = (dateString: string) => {
+    //     console.log('date time', dateString)
+    //     const date = new Date(dateString);
+    //     return date.toISOString().slice(0, 19).replace("T", " ");
+    // };
 
     const formatPrice = (price: number) => {
         return price.toFixed(2);
@@ -161,12 +163,12 @@ const OrderRecord = () => {
 
                                         {/* Product Details */}
                                         <div className="space-y-2.5">
-                                            <div className="flex justify-between items-center text-xs">
+                                            {/* <div className="flex justify-between items-center text-xs">
                                                 <span className="text-gray-400">Order time</span>
                                                 <span className="text-gray-600 font-medium">
                                                     {formatDate(product.createdAt)}
                                                 </span>
-                                            </div>
+                                            </div> */}
 
                                             <div className="flex justify-between items-start text-xs border-b border-gray-50 pb-2">
                                                 <span className="text-gray-400">Introduction</span>

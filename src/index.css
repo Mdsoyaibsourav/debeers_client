@@ -1,5 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@200..900&display=swap");
 @import "tailwindcss";
+@plugin "tailwindcss-animate";
 
 @theme {
   --color-golden: #D1DFE8;
@@ -68,6 +69,39 @@
   body:has([data-slot="dialog-content"][data-state="open"]) {
     overflow: hidden;
   }
+}
+
+/* tailwindcss-animate resolves bare slide-* utilities to 0.25rem in Tailwind v4;
+   make the sheet travel its full width so the drawer slides smoothly in and out. */
+[data-slot="sheet-content"][data-side="left"] {
+  --tw-enter-translate-x: -100%;
+  --tw-exit-translate-x: -100%;
+}
+
+[data-slot="sheet-content"][data-side="right"] {
+  --tw-enter-translate-x: 100%;
+  --tw-exit-translate-x: 100%;
+}
+
+[data-slot="sheet-content"][data-side="top"] {
+  --tw-enter-translate-y: -100%;
+  --tw-exit-translate-y: -100%;
+}
+
+[data-slot="sheet-content"][data-side="bottom"] {
+  --tw-enter-translate-y: 100%;
+  --tw-exit-translate-y: 100%;
+}
+
+[data-slot="sheet-content"],
+[data-slot="sheet-overlay"] {
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-slot="sheet-content"][data-state="closed"],
+[data-slot="sheet-overlay"][data-state="closed"] {
+  animation-timing-function: cubic-bezier(0.4, 0, 1, 1);
 }
 
 /* Ensure sheet overlay doesn't hide content */

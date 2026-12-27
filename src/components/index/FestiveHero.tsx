@@ -22,17 +22,17 @@ const FestiveHero = () => {
 
       {/* Editorial Text Block */}
       <div className="px-6 pt-9 pb-12 text-center bg-white">
-        <p className="text-[10.5px] tracking-[0.24em] uppercase text-luxury-ink font-medium mb-3">
-          Gifts
+        <p className="text-[12.5px] tracking-[0.24em] uppercase text-luxury-ink font-medium mb-3">
+          GRAB ORDER
         </p>
-        <h1 className="text-[32px] leading-[1.16] tracking-[0.06em] font-light uppercase text-luxury-ink max-w-[380px] mx-auto">
+        <h1 className="text-[32px] leading-[1.16] tracking-[0.06em] font-normal uppercase text-luxury-ink max-w-[380px] mx-auto">
           Home of the Festive Season
         </h1>
         <Link
           to={isLoggedIn ? "/task" : "/login"}
-          className="inline-block mt-6 text-[13px] tracking-[0.04em] text-luxury-ink border-b border-luxury-ink pb-0.5 hover:opacity-60 transition-opacity"
+          className="inline-flex items-center justify-center mt-7 px-10 py-3.5 border border-luxury-ink bg-luxury-ink text-white text-[11px] tracking-[0.22em] uppercase font-medium hover:bg-white hover:text-luxury-ink transition-colors"
         >
-          Discover our Selection
+          GRAB ORDER
         </Link>
       </div>
     </section>

@@ -116,10 +116,7 @@ const Navbar = () => {
               <SheetContent
                 side="left"
                 showCloseButton={false}
-                className="p-0 w-[300px] sm:w-[340px] border-r border-luxury-border bg-white shadow-2xl
-                           data-[state=open]:animate-in data-[state=closed]:animate-out
-                           data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left
-                           duration-300 ease-out"
+                className="p-0 w-[300px] sm:w-[340px] border-r border-luxury-border bg-white shadow-2xl"
               >
                 <div className="flex flex-col h-full overflow-hidden">
                   {/* Drawer Header */}

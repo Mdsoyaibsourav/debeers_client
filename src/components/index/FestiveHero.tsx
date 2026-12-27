@@ -1,33 +1,67 @@
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { Pause, Play } from "lucide-react";
 import heroVideo from "@/assets/videos/aa0dcc77-28d6-41ec-89e4-21eeb8f5eaa1.webm";
-import heroSnowglobe from "@/assets/jewelry/hero-snowglobe.jpg";
 
-const HERO_VIDEO_BASE = "https://media.debeers.com/v/debeers/festive-homepage-video-16x9";
+const HERO_VIDEO_BASE = "https://media.debeers.com/v/debeers/mobile-festive-homepage-4x5";
 
 const FestiveHero = () => {
   const isLoggedIn = !!localStorage.getItem("accessToken");
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  const togglePlay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  };
 
   return (
     <section className="w-full bg-white">
-      {/* Full-bleed Hero Campaign Video */}
-      <div className="relative w-full aspect-[4/4.2] overflow-hidden bg-[#EAE5DC]">
+      {/* Full-bleed Hero Campaign Video — 4:5 portrait, matching the De Beers mobile hero */}
+      <div className="group relative w-full aspect-[4/4.2] overflow-hidden bg-[#EAE5DC]">
         <video
-          poster={heroSnowglobe}
+          ref={videoRef}
+          poster={`${HERO_VIDEO_BASE}?protocol=https`}
           autoPlay
           loop
           muted
+          controls
           playsInline
           preload="metadata"
+          onPlay={() => setIsPlaying(true)}
+          onPause={() => setIsPlaying(false)}
           className="w-full h-full object-cover object-center"
         >
-          {/* 720p VP9 keeps the tall crop crisp while saving ~8 MB vs the 1080p local file */}
           <source src={`${HERO_VIDEO_BASE}/vp9720p`} type="video/webm" />
           <source src={`${HERO_VIDEO_BASE}/vp9480p`} type="video/webm" />
-          <source src={`${HERO_VIDEO_BASE}/webm_480p`} type="video/webm" />
           <source src={`${HERO_VIDEO_BASE}/mp4_480p`} type="video/mp4" />
           {/* Local fallback if the CDN is unavailable */}
           <source src={heroVideo} type="video/webm" />
         </video>
+
+        {/* Center play/pause button — visible when paused, revealed on hover while playing */}
+        <button
+          type="button"
+          onClick={togglePlay}
+          aria-label={isPlaying ? "Pause video" : "Play video"}
+          className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/90 text-luxury-ink border border-white/80 shadow-sm flex items-center justify-center hover:bg-white transition-all cursor-pointer ${
+            isPlaying
+              ? "opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+              : "opacity-100"
+          }`}
+        >
+          {isPlaying ? (
+            <Pause className="w-5 h-5" strokeWidth={1.3} />
+          ) : (
+            <Play className="w-5 h-5 ml-0.5" strokeWidth={1.3} />
+          )}
+        </button>
+
       </div>
 
       {/* Editorial Text Block */}

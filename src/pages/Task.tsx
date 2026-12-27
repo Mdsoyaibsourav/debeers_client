@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ChevronRight, Star } from "lucide-react";
+import { Star } from "lucide-react";
 import iconicEarrings from "@/assets/jewelry/iconic-earrings.jpg";
 import iconicRing from "@/assets/jewelry/iconic-ring.jpg";
 import gridDewdrop from "@/assets/jewelry/grid-dewdrop.jpg";
@@ -261,7 +261,7 @@ const Task: React.FC = () => {
               Member Balance
             </span>
             <span className="text-[16px] font-normal tracking-[0.02em] text-luxury-ink">
-              ${Number(user?.userBalance || 0).toLocaleString()}
+              ৳{Number(user?.userBalance || 0).toLocaleString()}
             </span>
           </div>
         </div>
@@ -290,13 +290,7 @@ const Task: React.FC = () => {
           {tasks.map((task) => (
             <div
               key={task.id}
-              onClick={handleStartClick}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") handleStartClick();
-              }}
-              className="group flex items-center gap-4 py-4 cursor-pointer hover:bg-[#FAFAFA] -mx-2 px-2 transition-colors"
+              className="flex items-center gap-4 py-4 -mx-2 px-2"
             >
               <span className="text-[11px] tracking-[0.08em] text-luxury-muted w-5 shrink-0">
                 0{task.id}
@@ -306,7 +300,7 @@ const Task: React.FC = () => {
                 <img
                   src={task.image}
                   alt={task.title}
-                  className="w-full h-full object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
+                  className="w-full h-full object-contain mix-blend-multiply"
                 />
               </div>
 
@@ -325,11 +319,6 @@ const Task: React.FC = () => {
                   {task.reviews}
                 </div>
               </div>
-
-              <ChevronRight
-                className="w-4 h-4 text-luxury-muted group-hover:text-luxury-ink group-hover:translate-x-0.5 transition-all shrink-0"
-                strokeWidth={1.3}
-              />
             </div>
           ))}
         </div>

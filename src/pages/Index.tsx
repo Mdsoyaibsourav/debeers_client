@@ -4,12 +4,12 @@ import EditorialBanners from "@/components/index/EditorialBanners";
 import CollectionsCarousel from "@/components/index/CollectionsCarousel";
 import GiftsForHer from "@/components/index/GiftsForHer";
 import SolitaireEngagement from "@/components/index/SolitaireEngagement";
-import Grab from "@/components/index/Grab";
+// import Grab from "@/components/index/Grab";
 
 const Index = () => {
   return (
     <div className="w-full flex flex-col bg-white">
-      <Grab />
+      {/* <Grab /> */}
       {/* <WhyChoose />
       <Flexibility />
       <Quality />

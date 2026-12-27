@@ -115,6 +115,7 @@ const Navbar = () => {
 
               <SheetContent
                 side="left"
+                showCloseButton={false}
                 className="p-0 w-[300px] sm:w-[340px] border-r border-luxury-border bg-white shadow-2xl
                            data-[state=open]:animate-in data-[state=closed]:animate-out
                            data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left
@@ -122,13 +123,16 @@ const Navbar = () => {
               >
                 <div className="flex flex-col h-full overflow-hidden">
                   {/* Drawer Header */}
-                  <div className="relative bg-luxury-ink px-6 pt-8 pb-6 text-white">
-                    <SheetClose className="absolute top-5 right-5 p-2 rounded-full hover:bg-white/10 transition-colors">
+                  <div className="relative bg-luxury-ink px-6 pt-8 pb-6 text-white overflow-hidden">
+                    <SheetClose
+                      aria-label="Close menu"
+                      className="absolute top-4 right-4 p-2 rounded-full text-white/75 hover:text-white hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-white/40 cursor-pointer"
+                    >
                       <X className="h-4 w-4" strokeWidth={1.5} />
                     </SheetClose>
 
-                    <div className="flex flex-col items-center text-center">
-                      <div className="w-12 h-12 rounded-full border border-white/25 bg-white/10 flex items-center justify-center mb-3">
+                    <div className="flex flex-col items-center text-center min-w-0">
+                      <div className="w-12 h-12 rounded-full border border-white/25 bg-white/10 flex items-center justify-center mb-3 shrink-0">
                         {isAuthenticated ? (
                           <UserRound className="w-6 h-6 text-white" strokeWidth={1.4} />
                         ) : (
@@ -136,7 +140,8 @@ const Navbar = () => {
                         )}
                       </div>
                       <div
-                        className="text-xl tracking-[0.18em] uppercase font-medium"
+                        title={isAuthenticated ? user?.name || "Welcome Back" : "DE BEERS"}
+                        className="w-full max-w-full truncate px-2 text-lg tracking-[0.12em] uppercase font-medium"
                         style={{ fontFamily: "var(--font-serif)" }}
                       >
                         {isAuthenticated ? user?.name || "Welcome Back" : "DE BEERS"}

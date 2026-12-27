@@ -22,17 +22,17 @@ export default function AboutUs() {
       </div>
 
       {/* Editorial Header */}
-      <section className="px-6 pt-12 pb-10 text-center bg-[#0B162C] text-white">
-        <p className="text-[10px] tracking-[0.26em] uppercase text-white/60 mb-2.5">
+      <section className="px-6 pt-10 pb-8 text-center bg-white border-b border-luxury-border">
+        <p className="text-[10px] tracking-[0.26em] uppercase text-luxury-muted mb-2.5">
           The Maison
         </p>
         <h1
-          className="text-[30px] leading-[1.15] tracking-[0.06em] font-normal uppercase"
+          className="text-[28px] leading-[1.15] tracking-[0.06em] font-normal uppercase text-luxury-ink"
           style={{ fontFamily: "var(--font-serif)" }}
         >
           About Us
         </h1>
-        <p className="text-[12.5px] text-white/75 mt-3 max-w-[300px] mx-auto leading-relaxed">
+        <p className="text-[12.5px] text-luxury-muted mt-3 max-w-[300px] mx-auto leading-relaxed">
           Understanding consultant privileges, cash-in procedures, and exclusive
           order tiers.
         </p>

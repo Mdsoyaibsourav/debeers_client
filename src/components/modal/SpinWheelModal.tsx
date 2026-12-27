@@ -13,15 +13,15 @@ interface SpinWheelModalProps {
 }
 
 const prizes = [
-  { type: "product", value: "TV", bg: "#0B162C", text: "#FFFFFF" },
+  { type: "product", value: "TV", bg: "#111111", text: "#FFFFFF" },
   { type: "money", value: 10, bg: "#F4F1EA", text: "#111111" },
-  { type: "product", value: "AC", bg: "#162A4C", text: "#FFFFFF" },
+  { type: "product", value: "AC", bg: "#262626", text: "#FFFFFF" },
   { type: "money", value: 20, bg: "#C9B795", text: "#111111" },
-  { type: "product", value: "Fridge", bg: "#0B162C", text: "#FFFFFF" },
+  { type: "product", value: "Fridge", bg: "#111111", text: "#FFFFFF" },
   { type: "money", value: 30, bg: "#F4F1EA", text: "#111111" },
-  { type: "product", value: "Mobile", bg: "#162A4C", text: "#FFFFFF" },
+  { type: "product", value: "Mobile", bg: "#262626", text: "#FFFFFF" },
   { type: "money", value: 40, bg: "#C9B795", text: "#111111" },
-  { type: "money", value: 50, bg: "#0B162C", text: "#FFFFFF" },
+  { type: "money", value: 50, bg: "#111111", text: "#FFFFFF" },
   { type: "money", value: 60, bg: "#F4F1EA", text: "#111111" },
 ];
 
@@ -115,7 +115,7 @@ const SpinWheelModal: React.FC<SpinWheelModalProps> = ({
     // Center hub
     ctx.beginPath();
     ctx.arc(CX, CY, 26, 0, Math.PI * 2);
-    ctx.fillStyle = "#0B162C";
+    ctx.fillStyle = "#111111";
     ctx.fill();
     ctx.strokeStyle = "#C9B795";
     ctx.lineWidth = 1.5;
@@ -215,28 +215,28 @@ const SpinWheelModal: React.FC<SpinWheelModalProps> = ({
       {/* Modal Card */}
       <div className="relative w-full max-w-[390px] bg-white border border-luxury-border shadow-[0_24px_70px_rgba(0,0,0,0.28)] overflow-hidden">
         {/* Header */}
-        <div className="relative px-6 pt-7 pb-5 text-center bg-[#0B162C] text-white">
+        <div className="relative px-6 pt-7 pb-5 text-center bg-white border-b border-luxury-border text-luxury-ink">
           <button
             type="button"
             onClick={onClose}
             disabled={isSpinning}
             aria-label="Close lucky spin"
-            className="absolute top-4 right-4 p-1.5 text-white/70 hover:text-white transition-colors cursor-pointer disabled:opacity-40"
+            className="absolute top-4 right-4 p-1.5 text-luxury-muted hover:text-luxury-ink transition-colors cursor-pointer disabled:opacity-40"
           >
             <X className="w-4 h-4" strokeWidth={1.3} />
           </button>
 
-          <p className="text-[10px] tracking-[0.26em] uppercase text-[#C9B795] mb-1">
+          <p className="text-[10px] tracking-[0.26em] uppercase text-luxury-muted mb-1">
             Daily Privilege
           </p>
           <h2
             id="lucky-spin-title"
-            className="text-[24px] font-normal tracking-[0.06em] uppercase"
+            className="text-[24px] font-normal tracking-[0.06em] uppercase text-luxury-ink"
             style={{ fontFamily: "var(--font-serif)" }}
           >
             Lucky Spin
           </h2>
-          <p className="text-[11.5px] text-white/70 mt-1">
+          <p className="text-[11.5px] text-luxury-muted mt-1">
             One complimentary spin every 24 hours
           </p>
         </div>

@@ -204,17 +204,17 @@ const CashOut = () => {
   return (
     <div className="max-w-[500px] mx-auto min-h-[82vh] bg-white text-luxury-ink pb-14">
       {/* Editorial Balance Header */}
-      <section className="px-6 pt-10 pb-9 bg-[#0B162C] text-white text-center">
-        <p className="text-[10px] tracking-[0.26em] uppercase text-[#C9B795] mb-2">
+      <section className="px-6 pt-10 pb-8 bg-white border-b border-luxury-border text-center">
+        <p className="text-[10px] tracking-[0.26em] uppercase text-luxury-muted mb-2">
           Available Funds
         </p>
         <p
-          className="text-[36px] leading-none font-normal tracking-[0.04em]"
+          className="text-[36px] leading-none font-normal tracking-[0.04em] text-luxury-ink"
           style={{ fontFamily: "var(--font-serif)" }}
         >
           ৳{Number(user.userBalance || 0).toLocaleString()}
         </p>
-        <div className="inline-flex items-center gap-1.5 mt-4 text-[10px] tracking-[0.2em] uppercase text-white/65">
+        <div className="inline-flex items-center gap-1.5 mt-4 text-[10px] tracking-[0.2em] uppercase text-luxury-muted">
           <Wallet className="w-3.5 h-3.5" strokeWidth={1.3} />
           Cash Out Request
         </div>

@@ -7,17 +7,17 @@ const Contact = () => {
   return (
     <div className="min-h-[82vh] bg-white text-luxury-ink max-w-[500px] mx-auto">
       {/* Editorial Header Banner */}
-      <section className="px-6 pt-12 pb-10 text-center bg-[#0B162C] text-white">
-        <p className="text-[10px] tracking-[0.24em] uppercase text-white/65 mb-2.5">
+      <section className="px-6 pt-10 pb-8 text-center bg-white border-b border-luxury-border">
+        <p className="text-[10px] tracking-[0.24em] uppercase text-luxury-muted mb-2.5">
           Client Care
         </p>
         <h1
-          className="text-[28px] leading-[1.2] tracking-[0.06em] font-normal uppercase"
+          className="text-[28px] leading-[1.2] tracking-[0.06em] font-normal uppercase text-luxury-ink"
           style={{ fontFamily: "var(--font-serif)" }}
         >
           De Beers Concierge
         </h1>
-        <p className="text-[12.5px] text-white/80 leading-relaxed mt-3 max-w-[320px] mx-auto">
+        <p className="text-[12.5px] text-luxury-muted leading-relaxed mt-3 max-w-[320px] mx-auto">
           Our dedicated specialists are available to assist with your curated
           selections, account inquiries, and private member services.
         </p>

@@ -1,27 +1,24 @@
 import { Link } from "react-router-dom";
-import collectionTalisman from "@/assets/jewelry/collection-talisman.jpg";
+import modelCollection from "@/assets/jewelry/Lotus by DE BEERS Model Jewellery Collection.avif";
+import shopJewelleryBanner from "@/assets/jewelry/Lotus by DE BEERS Model Jewellery Collection (1).avif";
 
 const EditorialFeature = () => {
   const isLoggedIn = !!localStorage.getItem("accessToken");
+  const target = isLoggedIn ? "/task" : "/login";
 
   return (
-    <section className="w-full bg-white px-4 pb-12">
-      <div className="flex items-center justify-between mb-5">
-        <h2 className="text-[20px] font-normal tracking-[0.01em] text-luxury-ink">
-          Our Jewellery Collections
-        </h2>
-      </div>
-
-      <div className="relative w-full aspect-[4/4.4] overflow-hidden bg-[#EFECE7] group">
+    <section className="w-full bg-white px-4 pb-10 space-y-4">
+      {/* Banner 1: Shop the Look */}
+      <div className="relative w-full aspect-[4/4.2] overflow-hidden bg-[#F5F4F2] group">
         <img
-          src={collectionTalisman}
-          alt="Talisman diamond pendant collection"
+          src={shopJewelleryBanner}
+          alt="Model wearing De Beers fine diamond jewellery"
           className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
         <div className="absolute bottom-7 left-0 right-0 flex justify-center">
           <Link
-            to={isLoggedIn ? "/task" : "/login"}
+            to={target}
             className="px-7 py-2.5 rounded-full bg-white text-luxury-ink text-[11px] tracking-[0.16em] uppercase font-medium shadow-sm hover:bg-luxury-ink hover:text-white transition-colors"
           >
             Shop the Look
@@ -29,9 +26,23 @@ const EditorialFeature = () => {
         </div>
       </div>
 
-      <h3 className="text-center text-[17px] font-normal tracking-[0.02em] text-luxury-ink mt-4">
-        Talisman
-      </h3>
+      {/* Banner 2: Shop Jewellery */}
+      <div className="relative w-full aspect-square overflow-hidden bg-[#060E20] group">
+        <img
+          src={modelCollection}
+          alt="De Beers fine diamond jewellery showcase"
+          className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
+        <div className="absolute bottom-7 left-0 right-0 flex justify-center">
+          <Link
+            to={target}
+            className="px-7 py-2.5 rounded-full bg-white text-luxury-ink text-[11px] tracking-[0.16em] uppercase font-medium shadow-md hover:bg-luxury-ink hover:text-white transition-colors"
+          >
+            Shop Jewellery
+          </Link>
+        </div>
+      </div>
     </section>
   );
 };

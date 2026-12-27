@@ -34,7 +34,7 @@ const GiftsForHer = () => {
             Dewdrop Necklace in White Gold
           </h3>
           <p className="mt-1 text-[10px] tracking-[0.05em] text-luxury-muted uppercase">
-            $29,650
+            ৳29,650
           </p>
         </Link>
 
@@ -50,7 +50,7 @@ const GiftsForHer = () => {
             DB Classic Hoop Earrings in White Gold
           </h3>
           <p className="mt-1 text-[10px] tracking-[0.05em] text-luxury-muted uppercase">
-            $2,200
+            ৳2,200
           </p>
         </Link>
       </div>
@@ -71,7 +71,7 @@ const GiftsForHer = () => {
           DB Classic Round Brilliant Diamond Studs
         </h3>
         <p className="mt-1 text-[10px] tracking-[0.05em] text-luxury-muted uppercase">
-          From $6,250
+          From ৳6,250
         </p>
       </Link>
     </section>

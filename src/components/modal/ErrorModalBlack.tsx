@@ -1,47 +1,65 @@
-// import { X } from "lucide-react";
+import { AlertCircle, X } from "lucide-react";
 
 interface ErrorModalProps {
-    isOpen: boolean;
-    message: string;
-    onClose: () => void;
+  isOpen: boolean;
+  message: string;
+  onClose: () => void;
 }
 
 const ErrorModalBlack = ({ isOpen, message, onClose }: ErrorModalProps) => {
-    if (!isOpen) return null;
+  if (!isOpen) return null;
 
-    return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
-            {/* Backdrop */}
-            <div
-                className="absolute inset-0 bg-black/40"
-                onClick={onClose}
-            />
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+    >
+      {/* Backdrop */}
+      <div
+        className="absolute inset-0 bg-black/45 backdrop-blur-xs"
+        onClick={onClose}
+      />
 
-            {/* Modal */}
-            <div className="relative bg-gray-200 rounded-lg shadow-xl max-w-md w-full mx-4 py-2 pb-12 px-4">
-                {/* Close Button */}
-                {/* <button
-                    onClick={onClose}
-                    className="absolute cursor-pointer top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors"
-                >
-                    <X size={24} />
-                </button> */}
+      {/* Modal */}
+      <div className="relative bg-white border border-luxury-border shadow-[0_24px_70px_rgba(0,0,0,0.22)] max-w-[380px] w-full">
+        {/* Header */}
+        <div className="relative px-6 pt-6 pb-4 text-center border-b border-luxury-border">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close notice"
+            className="absolute top-4 right-4 p-1.5 text-luxury-muted hover:text-luxury-ink transition-colors cursor-pointer"
+          >
+            <X className="w-4 h-4" strokeWidth={1.3} />
+          </button>
 
-                <h1 className="text-lg text-center font-semibold mb-4 border-b-2 border-gray-300 py-3">Notice</h1>
-
-                {/* Message */}
-                <div className="px-6">
-                    <div >
-                        <p className="text-lg text-center text-black font-base">{message}</p>
-                    </div>
-
-                    <div className="mt-5 flex justify-center">
-                        <button onClick={onClose} className="bg-primaryButton hover:bg-primaryButton/80 cursor-pointer text-white px-4 py-2 w-full rounded">Close</button>
-                    </div>
-                </div>
-            </div>
+          <AlertCircle
+            className="w-5 h-5 text-luxury-ink mx-auto mb-2"
+            strokeWidth={1.25}
+          />
+          <h2 className="text-[11px] tracking-[0.24em] uppercase font-medium text-luxury-ink">
+            Notice
+          </h2>
         </div>
-    );
+
+        {/* Message */}
+        <div className="px-6 py-6 text-center">
+          <p className="text-[13.5px] leading-relaxed text-luxury-ink">
+            {message}
+          </p>
+
+          <button
+            type="button"
+            onClick={onClose}
+            className="mt-6 w-full py-3 bg-luxury-ink text-white text-[11px] tracking-[0.22em] uppercase font-medium hover:bg-[#222222] transition-colors cursor-pointer"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  );
 };
 
 export default ErrorModalBlack;

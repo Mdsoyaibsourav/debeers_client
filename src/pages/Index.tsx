@@ -1,23 +1,17 @@
-import Excellent from "@/components/index/Excellent";
-import Extra from "@/components/index/Extra";
-import Flexibility from "@/components/index/Flexibility";
-import Grab from "@/components/index/Grab";
-// import Interest from "@/components/index/Interest";
-import Quality from "@/components/index/Quality";
-import TopPicks from "@/components/index/TopPicks";
-import WhyChoose from "@/components/index/WhyChoose";
+import FestiveHero from "@/components/index/FestiveHero";
+import IconicPieces from "@/components/index/IconicPieces";
+import EditorialFeature from "@/components/index/EditorialFeature";
+import GiftsForHer from "@/components/index/GiftsForHer";
+import SolitaireEngagement from "@/components/index/SolitaireEngagement";
 
 const Index = () => {
   return (
-    <div className="w-full flex flex-col">
-      <Grab />
-      <WhyChoose />
-      <Flexibility />
-      <Quality />
-      <Excellent />
-      <Extra />
-      <TopPicks />
-      {/* <Interest /> */}
+    <div className="w-full flex flex-col bg-white">
+      <FestiveHero />
+      <IconicPieces />
+      <EditorialFeature />
+      <GiftsForHer />
+      <SolitaireEngagement />
     </div>
   );
 };

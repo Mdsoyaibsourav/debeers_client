@@ -1,359 +1,368 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import { useConfirmPurchaseOrderMutation, useGetPurchaseOrderQuery } from "@/store/api/user/userApi";
+import {
+  useConfirmPurchaseOrderMutation,
+  useGetPurchaseOrderQuery,
+} from "@/store/api/user/userApi";
 import { toast } from "sonner";
 import SubmitOrderModal from "@/components/modal/SubmitOrderModal";
 
+interface ProductSkeletonProps {
+  showOrderNumber?: boolean;
+}
 
+const ProductSkeleton: React.FC<ProductSkeletonProps> = ({
+  showOrderNumber = true,
+}) => {
+  return (
+    <div className="mx-auto min-h-screen max-w-125 animate-pulse bg-[#f5f5f3] pb-36">
+      <div className="flex items-center gap-3 border-b border-neutral-200 bg-[#f5f5f3] px-5 py-4">
+        <div className="h-4 w-4 bg-neutral-200" />
+        <div className="h-2.5 w-12 bg-neutral-200" />
+        {showOrderNumber && (
+          <div className="ml-auto h-2.5 w-20 bg-neutral-200" />
+        )}
+      </div>
+
+      <div className="aspect-square w-full bg-neutral-200" />
+
+      <div className="border-b border-neutral-200 bg-white px-5 py-5">
+        <div className="mb-3 flex items-center justify-between">
+          <div className="h-2.5 w-24 bg-neutral-200" />
+          <div className="h-2.5 w-12 bg-neutral-100" />
+        </div>
+        <div className="h-6 w-3/4 bg-neutral-200" />
+      </div>
+
+      <div className="space-y-5 border-b border-neutral-200 bg-white px-5 py-5">
+        <div className="flex justify-between">
+          <div className="h-2.5 w-12 bg-neutral-200" />
+          <div className="h-4 w-20 bg-neutral-200" />
+        </div>
+        <div className="flex justify-between">
+          <div className="h-2.5 w-20 bg-neutral-200" />
+          <div className="h-4 w-24 bg-emerald-100" />
+        </div>
+        <div className="flex justify-between border-t border-neutral-100 pt-4">
+          <div className="h-2.5 w-20 bg-neutral-200" />
+          <div className="h-5 w-24 bg-neutral-200" />
+        </div>
+      </div>
+
+      <div className="border-b border-neutral-200 bg-white px-5 py-5">
+        <div className="mb-3 h-2.5 w-24 bg-neutral-200" />
+        <div className="space-y-2">
+          <div className="h-2.5 w-full bg-neutral-100" />
+          <div className="h-2.5 w-11/12 bg-neutral-100" />
+          <div className="h-2.5 w-2/3 bg-neutral-100" />
+        </div>
+      </div>
+
+      <div className="fixed bottom-0 left-1/2 z-20 w-full max-w-125 -translate-x-1/2 border-t border-neutral-200 bg-[#f5f5f3] px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
+        <div className="mb-2 flex items-center justify-between border border-neutral-200 bg-white px-4 py-3">
+          <div className="h-2.5 w-20 bg-neutral-200" />
+          <div className="h-4 w-28 bg-emerald-100" />
+        </div>
+        <div className="h-12 w-full bg-neutral-300" />
+      </div>
+    </div>
+  );
+};
 
 const Product: React.FC = () => {
-    const navigate = useNavigate();
-    const [userId, setUserId] = useState<number | null>(null);
-    const [isModalOpen, setIsModalOpen] = useState(false);
+  const navigate = useNavigate();
+  const [userId, setUserId] = useState<number | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
-    const handleModalOpen = () => {
-        setIsModalOpen(true);
-    };
+  const handleModalOpen = () => setIsModalOpen(true);
+  const handleModalClose = () => setIsModalOpen(false);
 
-    const handleModalClose = () => {
-        setIsModalOpen(false);
-    };
+  useEffect(() => {
+    const storedUserId = localStorage.getItem("userId");
 
-    // Get userId from localStorage
-    useEffect(() => {
-        const storedUserId = localStorage.getItem("userId");
-        if (storedUserId) {
-            setUserId(Number(storedUserId));
-        } else {
-            // If no userId, redirect to login or home
-            navigate("/");
+    if (storedUserId) {
+      setUserId(Number(storedUserId));
+    } else {
+      navigate("/");
+    }
+  }, [navigate]);
+
+  const {
+    data: purchaseData,
+    isLoading,
+    isFetching,
+    error,
+  } = useGetPurchaseOrderQuery(userId!, {
+    skip: !userId,
+    refetchOnMountOrArgChange: true,
+    refetchOnFocus: false,
+    refetchOnReconnect: false,
+  });
+
+  const [confirmPurchase, { isLoading: isConfirming }] =
+    useConfirmPurchaseOrderMutation();
+
+  const product = purchaseData?.data?.product;
+  const orderNumber = purchaseData?.data?.orderNumber;
+
+  const handleBack = () => navigate("/task");
+
+  const handleSubmit = async () => {
+    handleModalOpen();
+
+    if (!userId || !product?.productId) return;
+
+    try {
+      const response = await confirmPurchase({
+        userId,
+        productId: product.productId,
+      }).unwrap();
+
+      if (response?.success === true) {
+        if (response?.data?.success === false) {
+          toast.error(response?.data?.message || "Operation failed", {
+            description: "",
+            duration: 5500,
+          });
+          return;
         }
-    }, [navigate]);
 
-    const {
-        data: purchaseData,
-        isLoading,
-        isFetching,
-        error,
-    } = useGetPurchaseOrderQuery(userId!, {
-        skip: !userId,
-        // Force refetch on component mount
-        refetchOnMountOrArgChange: true,
-        refetchOnFocus: false,        // NEW: Don't refetch when tab gains focus
-        refetchOnReconnect: false,
-    });
-
-    const [confirmPurchase, { isLoading: isConfirming }] =
-        useConfirmPurchaseOrderMutation();
-
-    const product = purchaseData?.data?.product;
-    const orderNumber = purchaseData?.data?.orderNumber;
-
-    const handleBack = () => {
+        toast.success(response?.message || "Order confirmed successfully");
         navigate("/task");
-    };
+      } else {
+        toast.error(response?.message || "Failed to confirm order");
+      }
+    } catch (error) {
+      console.error("Failed to confirm purchase:", error);
+    }
+  };
 
-    const handleSubmit = async () => {
-        handleModalOpen();
-        if (!userId || !product?.productId) return;
+  const formatCurrency = (amount: number) => `৳${amount?.toLocaleString()}`;
 
-        try {
-            const response = await confirmPurchase({
-                userId,
-                productId: product.productId,
-            }).unwrap();
-            if (response?.success === true) {
-                if (response?.data?.success === false) {
-                    // This is the case you want to catch and show as error/warning
-                    toast.error(response?.data?.message || "Operation failed", {
-                        description: "",
-                        duration: 5500,
-                    });
-                    // Optional: you can decide NOT to redirect in this case
-                    return;
-                }
+  console.log(purchaseData, "purchase data in product page");
+  console.log((error as any)?.data?.message, "error in product page");
 
-                // Normal success case → inner success is true or not present
-                toast.success(response?.message || "Order confirmed successfully");
-                navigate("/task");
-            } else {
-                // Outer success === false
-                toast.error(response?.message || "Failed to confirm order");
-            }
-        } catch (error) {
-            console.error("Failed to confirm purchase:", error);
-            // You can add error handling/toast notification here
-        }
-    };
+  const getOrderLabel = () => {
+    if (!purchaseData?.data?.isAdminAssigned) return "(Grab Order)";
 
-    const formatCurrency = (amount: number) => {
-        return `৳${amount?.toLocaleString()}`;
-    };
-
-    console.log(purchaseData, "purchase data in product page")
-
-    const getOrderLabel = () => {
-        if (!purchaseData?.data?.isAdminAssigned) {
-            return "(Nova Order)";
-        }
-
-        if (
-            purchaseData?.data?.mysteryboxMethod === "12x" &&
-            purchaseData?.data?.mysteryboxAmount === "12x"
-        ) {
-            return "(Smart Felcon Order)";
-        }
-
-        if (
-            purchaseData?.data?.outOfBalance > 0 &&
-            purchaseData?.data?.mysteryboxMethod == "3x"
-        ) {
-            return "(Supreme Order)";
-        }
-
-        return "";
-    };
-
-    console.log((error as any)?.data?.message, "error in product page")
-
-
-    // if (isLoading || isFetching) {
-    //     return (
-    //         <div className="max-w-[500px] mx-auto bg-white h-screen flex items-center justify-center">
-    //             <div className="text-center">
-    //                 <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900 mx-auto"></div>
-    //                 <p className="mt-4 text-gray-600">Loading product...</p>
-    //             </div>
-    //         </div>
-    //     );
-    // }
-
-    if (isLoading || isFetching) {
-        return (
-            <div className="max-w-[500px] mx-auto bg-white h-screen flex items-center justify-center">
-                <div className="text-center">
-
-                    {/* Modern E-commerce Loader */}
-                    <div className="relative flex justify-center mb-8">
-                        {/* Outer Ring */}
-                        <div className="w-20 h-20 border-4 border-gray-100 rounded-full"></div>
-
-                        {/* Animated Spinner */}
-                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 border-4 border-transparent border-t-teal-500 border-r-teal-500 rounded-full animate-spin"></div>
-
-                        {/* Inner Icon / Logo Placeholder */}
-                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-gradient-to-br from-teal-500 to-blue-600 rounded-2xl flex items-center justify-center shadow-lg">
-                            <span className="text-white text-2xl font-bold">M</span>
-                            {/* You can replace "M" with your Mercado logo or a shopping bag icon */}
-                        </div>
-                    </div>
-
-                    {/* Loading Text */}
-                    <h3 className="text-lg font-semibold text-gray-800 mb-1">
-                        Loading Products
-                    </h3>
-
-                    <p className="text-gray-500 text-sm tracking-wide">
-                        Finding the best deals for you...
-                    </p>
-
-                    {/* Subtle Progress Dots */}
-                    <div className="flex justify-center gap-1.5 mt-8">
-                        <div className="w-2 h-2 bg-teal-500 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
-                        <div className="w-2 h-2 bg-teal-500 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
-                        <div className="w-2 h-2 bg-teal-500 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
-                    </div>
-                </div>
-            </div>
-        );
+    if (
+      purchaseData?.data?.mysteryboxMethod === "12x" &&
+      purchaseData?.data?.mysteryboxAmount === "12x"
+    ) {
+      return "(Crown Order)";
     }
 
-
-
-
-    if (error || !product) {
-        return (
-            <div className="max-w-[500px] mx-auto bg-white h-screen flex items-center justify-center">
-                <div className="text-center px-4">
-                    <p className="text-red-500 mb-4">{purchaseData?.data?.message || (error as any)?.data?.message}</p>
-                    <button
-                        onClick={handleBack}
-                        className="px-6 py-2 bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition-colors"
-                    >
-                        Go Back
-                    </button>
-                </div>
-            </div>
-        );
+    if (
+      purchaseData?.data?.outOfBalance > 0 &&
+      purchaseData?.data?.mysteryboxMethod == "3x"
+    ) {
+      return "(Supreme Order)";
     }
 
+    return "";
+  };
+
+  if (isLoading || isFetching) {
+    return <ProductSkeleton />;
+  }
+
+  if (error || !product) {
     return (
-        <div className="max-w-[500px] mx-auto bg-white pb-32">
-            {/* Header */}
-            <div className="bg-white border-b border-gray-200 px-4 py-4 sticky top-0 z-10">
-                <div className="flex items-center gap-3">
-                    <button
-                        onClick={handleBack}
-                        className="text-gray-600 hover:text-gray-900 transition-colors"
-                    >
-                        <ArrowLeft className="w-6 h-6" />
-                    </button>
-                    <h1 className="text-xl font-bold text-gray-900">Product Details</h1>
-                </div>
-            </div>
+      <div className="flex min-h-screen items-center justify-center bg-[#f5f5f3] px-6">
+        <div className="w-full max-w-sm border border-neutral-200 bg-white px-7 py-10 text-center">
+          <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-400">
+            Order Details
+          </p>
 
-            {/* Order Number Badge */}
-            {orderNumber && (
-                <div className="px-4 py-3 bg-gray-50">
-                    <div className="inline-block px-3 py-1 bg-gray-900 text-white text-sm font-medium rounded">
-                        Order #{orderNumber}
-                    </div>
-                </div>
-            )}
+          <h1 className="mt-3 text-2xl font-light text-neutral-900">
+            Product unavailable
+          </h1>
 
-            {/* Product Image */}
-            <div className="w-full h-[350px] object-contain bg-gray-100 overflow-hidden">
-                <img
-                    src={product.poster}
-                    alt={product.name}
-                    className="w-full h-full object-contain"
-                    onError={(e) => {
-                        e.currentTarget.src =
-                            "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect fill='%23e5e7eb' width='400' height='400'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%239ca3af' font-size='20'%3ENo Image%3C/text%3E%3C/svg%3E";
-                    }}
-                />
-            </div>
+          <p className="mt-3 text-sm leading-6 text-neutral-500">
+            {purchaseData?.data?.message ||
+              (error as any)?.data?.message ||
+              "Product not found"}
+          </p>
 
-            {/* Product Information */}
-            <div className="p-4 space-y-4">
-                {/* Product Name */}
-                <div>
-                    <h2 className="text-2xl font-bold text-gray-900 mb-1">
-                        {product.name} {getOrderLabel()}
-                    </h2>
-                    <span
-                        className={`inline-block px-2 py-1 text-xs font-medium rounded ${product.status === "Active"
-                            ? "bg-green-100 text-green-800"
-                            : "bg-red-100 text-red-800"
-                            }`}
-                    >
-                        {product.status}
-                    </span>
-                    <span className="text-sm bg-red-200 text-red-500 font-medium ms-2 px-2 py-1 rounded">{purchaseData?.data?.mysteryboxMethod === "12x" ? "Flipbox" : purchaseData?.data?.mysteryboxMethod === "3x" ? "Smart Falcon" : ""}</span>
-                </div>
-
-                {/* Pricing Information */}
-                <div className="bg-gray-50 rounded-lg p-4 space-y-3">
-                    <div className="flex justify-between items-center">
-                        <span className="text-gray-600 font-medium">Price:</span>
-                        <span className="text-xl font-bold text-gray-900">
-                            {formatCurrency(product.price)}
-                        </span>
-                    </div>
-
-                    <div className="flex justify-between items-center">
-                        <span className="text-gray-600 font-medium">Commission:</span>
-                        <span className="text-lg font-semibold text-green-600">
-                            +{purchaseData?.data?.isAdminAssigned === true ? formatCurrency(purchaseData?.data?.commission) : formatCurrency(purchaseData?.data?.product?.commission)}
-                        </span>
-                    </div>
-
-                    <div className="border-t border-gray-200 pt-3">
-                        <div className="flex justify-between items-center">
-                            <span className="text-gray-600 font-medium">Sale Price:</span>
-                            <span className="text-2xl font-bold text-gray-900">
-                                {purchaseData?.data?.mysteryboxMethod === "12x" || purchaseData?.data?.mysteryboxMethod === "3x" ? formatCurrency(purchaseData?.data?.commission + purchaseData?.data?.product?.price) : formatCurrency(purchaseData?.data?.product?.salePrice)}
-                            </span>
-                        </div>
-                        {/* {
-                            purchaseData?.data?.outOfBalance && (
-                                <div className="flex justify-between items-center mt-2">
-                                    <span className="text-gray-600 font-medium">Out of Balance: </span>
-                                    <span className="text-2xl font-bold text-red-500">
-                                        {formatCurrency(purchaseData.data.outOfBalance)}
-                                    </span>
-                                </div>
-                            )
-                        } */}
-                    </div>
-                </div>
-
-                {/* Product Introduction */}
-                {product.introduction && (
-                    <div className="space-y-2">
-                        <h3 className="text-lg font-semibold text-gray-900">
-                            Description
-                        </h3>
-                        <p className="text-gray-600 leading-relaxed">
-                            {product.introduction}
-                        </p>
-                    </div>
-                )}
-
-                {/* Additional Info */}
-                {/* <div className="space-y-2 text-sm text-gray-500">
-                    <div className="flex justify-between">
-                        <span>Product ID:</span>
-                        <span className="font-medium text-gray-700">
-                            {product.productId}
-                        </span>
-                    </div>
-                    {purchaseData?.data?.isAdminAssigned !== undefined && (
-                        <div className="flex justify-between">
-                            <span>Admin Assigned:</span>
-                            <span className="font-medium text-gray-700">
-                                {purchaseData.data.isAdminAssigned ? "Yes" : "No"}
-                            </span>
-                        </div>
-                    )}
-                </div> */}
-            </div>
-
-            {/* Bottom Action Buttons */}
-            <div className="fixed bottom-18 left-0 right-0 bg-white border-t border-gray-200 p-2 max-w-[500px] mx-auto">
-                <div className="grid grid-cols-2 gap-3">
-
-                    <button
-                        onClick={handleModalOpen}
-                        disabled={isConfirming}
-                        className={`
-              lg:py-4 lg:px-6 rounded-lg font-semibold cursor-pointer lg:text-lg transition-colors
-              ${isConfirming
-                                ? "bg-gray-400 text-gray-200 cursor-not-allowed"
-                                : "bg-primaryButton text-white hover:bg-gray-800"
-                            }
-            `}
-                    >
-                        Submit Order
-                    </button>
-                    {purchaseData?.data?.mysteryboxMethod ? (
-                        <div className="lg:py-4 lg:px-6 py-2 px-4 bg-green-100 text-green-800 rounded-lg font-semibold text-lg text-center">
-                            <div className="flex flex-col items-center">
-                                {purchaseData?.data?.mysteryboxMethod === "12x" ? (
-                                    <span>Earn Profit: <span className="lg:text-2xl text-xl">12x</span></span>
-                                ) : purchaseData?.data?.mysteryboxMethod === "cash" ? (
-                                    <span>Earn Profit: <span className="lg:text-2xl text-xl">Cash</span></span>
-                                ) : (
-                                    <span>Earn Profit: <span className="lg:text-2xl text-xl">3x</span></span>
-                                )}
-                                <span className="lg:text-lg text-base font-bold text-start">{formatCurrency(purchaseData?.data?.commission)}</span>
-                            </div>
-                        </div>
-                    ) : (
-                        <button
-                            // onClick={handleBack}
-                            className="py-4 px-6 bg-gray-200  text-gray-900 rounded-lg font-semibold text-lg transition-colors"
-                            disabled={isConfirming}
-                        >
-                            Earn Profit: {formatCurrency(purchaseData?.data?.commission)}
-                        </button>
-                    )}
-                </div>
-            </div>
-            <SubmitOrderModal isOpen={isModalOpen} onClose={handleModalClose} onSubmit={handleSubmit} isConfirming={isConfirming} />
+          <button
+            onClick={handleBack}
+            className="mt-7 w-full bg-black px-5 py-3.5 text-[11px] font-medium uppercase tracking-[0.2em] text-white transition-colors hover:bg-neutral-800"
+          >
+            Go Back
+          </button>
         </div>
+      </div>
     );
+  }
+
+  const commission =
+    purchaseData?.data?.isAdminAssigned === true
+      ? purchaseData?.data?.commission
+      : purchaseData?.data?.product?.commission;
+
+  const salePrice =
+    purchaseData?.data?.mysteryboxMethod === "12x" ||
+    purchaseData?.data?.mysteryboxMethod === "3x"
+      ? purchaseData?.data?.commission + purchaseData?.data?.product?.price
+      : purchaseData?.data?.product?.salePrice;
+
+  return (
+    <main className="min-h-screen bg-[#f5f5f3] pb-36">
+      <div className="mx-auto max-w-125 bg-white pb-2">
+        {/* Header */}
+        <header className="sticky top-0 z-10 flex items-center gap-3 border-b border-neutral-200 bg-[#f5f5f3]/95 px-5 py-4 backdrop-blur-sm">
+          <button
+            onClick={handleBack}
+            className="flex h-8 w-8 items-center justify-center text-neutral-500 transition-colors hover:text-black"
+            aria-label="Go back"
+          >
+            <ArrowLeft className="h-4 w-4" />
+          </button>
+
+          <div>
+            <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-500">
+              Order Details
+            </p>
+          </div>
+
+          {orderNumber && (
+            <span className="ml-auto text-[10px] tracking-wide text-neutral-500">
+              Order #{orderNumber}
+            </span>
+          )}
+        </header>
+
+        {/* Product Image */}
+        <section className="bg-[#eeeee9]">
+          <div className="aspect-square w-full overflow-hidden">
+            <img
+              src={product.poster}
+              alt={product.name}
+              className="h-full w-full object-contain"
+              onError={(e) => {
+                e.currentTarget.src =
+                  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect fill='%23f5f5f3' width='400' height='400'/%3E%3C/svg%3E";
+              }}
+            />
+          </div>
+        </section>
+
+        {/* Product Information */}
+        <section className="border-b border-neutral-200 px-5 py-6">
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-500">
+              {getOrderLabel().replace(/[()]/g, "") || "Product"}
+            </p>
+
+            <span
+              className={`text-[10px] uppercase tracking-[0.15em] ${
+                product.status === "Active"
+                  ? "text-emerald-700"
+                  : "text-red-500"
+              }`}
+            >
+              {product.status}
+            </span>
+          </div>
+
+          <h1 className="text-2xl font-light leading-snug tracking-tight text-neutral-900 sm:text-3xl">
+            {product.name}
+          </h1>
+        </section>
+
+        {/* Pricing */}
+        <section className="border-b border-neutral-200 bg-white px-5 py-6">
+          <p className="mb-5 text-[11px] font-semibold uppercase italic tracking-[0.2em] text-neutral-600">
+            Price Breakdown
+          </p>
+
+          <div className="space-y-5">
+            <div className="flex items-baseline justify-between gap-4">
+              <span className="text-sm font-bold italic text-neutral-700">
+                Product Price
+              </span>
+              <span className="text-base font-bold tabular-nums text-neutral-900">
+                {formatCurrency(product.price)}
+              </span>
+            </div>
+
+            <div className="flex items-baseline justify-between gap-4">
+              <span className="text-sm font-bold italic text-neutral-700">
+                Commission
+              </span>
+              <span className="text-base font-medium tabular-nums text-emerald-700">
+                +{formatCurrency(commission)}
+              </span>
+            </div>
+
+            <div className="flex items-baseline justify-between gap-4 border-t border-neutral-200 pt-5">
+              <span className="text-sm font-semibold italic text-neutral-900">
+                Sale Price
+              </span>
+              <span className="text-xl font-bold tabular-nums text-neutral-950">
+                {formatCurrency(salePrice)}
+              </span>
+            </div>
+          </div>
+        </section>
+
+        {/* Description */}
+        {product.introduction && (
+          <section className="border-b border-neutral-200 bg-[#f5f5f3] px-5 py-6">
+            <p className="mb-3 text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-500">
+              About This Product
+            </p>
+
+            <p className="text-sm font-light leading-7 text-neutral-600">
+              {product.introduction}
+            </p>
+          </section>
+        )}
+      </div>
+
+      {/* Fixed Bottom Actions */}
+      <footer className="fixed bottom-0 left-1/2 z-20 w-full max-w-125 -translate-x-1/2 border-t border-neutral-200 bg-[#f5f5f3] px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
+        <div className="mb-3 flex items-center justify-between gap-4">
+          <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-neutral-500">
+            Earn Profit
+          </span>
+
+          <span className="text-sm font-medium tabular-nums text-emerald-700">
+            {purchaseData?.data?.mysteryboxMethod
+              ? `${
+                  purchaseData.data.mysteryboxMethod === "12x"
+                    ? "12×"
+                    : purchaseData.data.mysteryboxMethod === "cash"
+                      ? "Cash"
+                      : "3×"
+                } — `
+              : ""}
+            {formatCurrency(commission)}
+          </span>
+        </div>
+
+        <button
+          onClick={handleModalOpen}
+          disabled={isConfirming}
+          className={`w-full py-4 text-[11px] font-medium uppercase tracking-[0.2em] transition-colors ${
+            isConfirming
+              ? "cursor-not-allowed bg-neutral-300 text-neutral-500"
+              : "cursor-pointer bg-black text-white hover:bg-neutral-800"
+          }`}
+        >
+          {isConfirming ? "Processing..." : "Submit Order"}
+        </button>
+      </footer>
+
+      <SubmitOrderModal
+        isOpen={isModalOpen}
+        onClose={handleModalClose}
+        onSubmit={handleSubmit}
+        isConfirming={isConfirming}
+      />
+    </main>
+  );
 };
 
 export default Product;

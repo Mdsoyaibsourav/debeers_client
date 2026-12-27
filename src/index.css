@@ -1,6 +1,6 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Roboto:wght@400;700&display=swap");
-@import url('https://fonts.googleapis.com/css2?family=SN+Pro:ital,wght@0,200..900;1,200..900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@200..900&display=swap");
 @import "tailwindcss";
+@plugin "tailwindcss-animate";
 
 @theme {
   --color-golden: #D1DFE8;
@@ -14,10 +14,13 @@
   --color-primaryButton: #0B1D51;
   --color-mercadoPrimary: #FFE600;
   --color-mercadoSecondary: #2D3176;
+  --color-luxury-bg: #F7F7F7;
+  --color-luxury-ink: #111111;
+  --color-luxury-muted: #5C5C5C;
+  --color-luxury-border: #E5E5E5;
 
-  --font-primary: "Poppins", sans-serif;
-  --font-secondary: "Roboto", sans-serif;
-  --font-snpro: "SN Pro", sans-serif;
+  --font-sans: "Jost", "Futura", "Century Gothic", sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
 
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
@@ -45,7 +48,7 @@
 
 @layer base {
   body {
-    font-family: var(--font-snpro);
+    font-family: var(--font-sans);
     overflow-x: hidden;
     /* background-color: #F2EAE0; */
   }
@@ -56,7 +59,9 @@
     max-width: 500px;
     margin: 0 auto;
     position: relative;
-    background: #F2EAE0;
+    background: #FFFFFF;
+    color: #111111;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.04);
   }
 
   /* Prevent body scroll when sheet or dialog is open but keep content visible */
@@ -64,6 +69,39 @@
   body:has([data-slot="dialog-content"][data-state="open"]) {
     overflow: hidden;
   }
+}
+
+/* tailwindcss-animate resolves bare slide-* utilities to 0.25rem in Tailwind v4;
+   make the sheet travel its full width so the drawer slides smoothly in and out. */
+[data-slot="sheet-content"][data-side="left"] {
+  --tw-enter-translate-x: -100%;
+  --tw-exit-translate-x: -100%;
+}
+
+[data-slot="sheet-content"][data-side="right"] {
+  --tw-enter-translate-x: 100%;
+  --tw-exit-translate-x: 100%;
+}
+
+[data-slot="sheet-content"][data-side="top"] {
+  --tw-enter-translate-y: -100%;
+  --tw-exit-translate-y: -100%;
+}
+
+[data-slot="sheet-content"][data-side="bottom"] {
+  --tw-enter-translate-y: 100%;
+  --tw-exit-translate-y: 100%;
+}
+
+[data-slot="sheet-content"],
+[data-slot="sheet-overlay"] {
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-slot="sheet-content"][data-state="closed"],
+[data-slot="sheet-overlay"][data-state="closed"] {
+  animation-timing-function: cubic-bezier(0.4, 0, 1, 1);
 }
 
 /* Ensure sheet overlay doesn't hide content */

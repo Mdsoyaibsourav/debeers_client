@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { TbCurrencyTaka } from "react-icons/tb";
-import { X } from "lucide-react";
+import { Clock, X } from "lucide-react";
 import { useGetSpinStatusQuery, usePerformSpinMutation } from "@/store/api/user/userApi";
 
 import ac from "@/assets/spinner/ac.jpg";
@@ -57,16 +57,24 @@ const SpinWheelModal: React.FC<SpinWheelModalProps> = ({ open, onClose, userId }
         const ctx = canvas.getContext("2d");
         if (!ctx) return;
 
+        // Render at 2x for crisp labels on high-DPI mobile screens
+        ctx.setTransform(2, 0, 0, 2, 0, 0);
         ctx.clearRect(0, 0, WHEEL_SIZE, WHEEL_SIZE);
 
         prizes.forEach((prize, i) => {
             const start = rot + i * SEG_ANGLE;
             const end = start + SEG_ANGLE;
+            const isDark = i % 2 === 0;
 
-            // Segment
+            // Segment — alternating ink and warm ivory, matching the home page palette
             const grad = ctx.createRadialGradient(CX, CY, 20, CX, CY, RADIUS);
-            grad.addColorStop(0, prize.colors[0] + "cc");
-            grad.addColorStop(1, prize.colors[1]);
+            if (isDark) {
+                grad.addColorStop(0, "#2A2A2A");
+                grad.addColorStop(1, "#111111");
+            } else {
+                grad.addColorStop(0, "#FAF8F4");
+                grad.addColorStop(1, "#ECE6DA");
+            }
             ctx.beginPath();
             ctx.moveTo(CX, CY);
             ctx.arc(CX, CY, RADIUS, start, end);
@@ -74,15 +82,15 @@ const SpinWheelModal: React.FC<SpinWheelModalProps> = ({ open, onClose, userId }
             ctx.fillStyle = grad;
             ctx.fill();
 
-            // Divider lines
+            // Champagne divider lines
             ctx.beginPath();
             ctx.moveTo(CX, CY);
             ctx.lineTo(
                 CX + RADIUS * Math.cos(start),
                 CY + RADIUS * Math.sin(start)
             );
-            ctx.strokeStyle = "rgba(255,255,255,0.2)";
-            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = "rgba(168, 139, 91, 0.45)";
+            ctx.lineWidth = 1;
             ctx.stroke();
 
             // Label
@@ -90,41 +98,39 @@ const SpinWheelModal: React.FC<SpinWheelModalProps> = ({ open, onClose, userId }
             ctx.translate(CX, CY);
             ctx.rotate(start + SEG_ANGLE / 2);
 
-            // Emoji
-            ctx.font = "20px serif";
             ctx.textAlign = "right";
-            ctx.fillText(prize.icon, RADIUS - 12, 7);
-
-            // Value label
-            ctx.font = "500 12px sans-serif";
-            ctx.fillStyle = "#ffffff";
-            ctx.shadowColor = "rgba(0,0,0,0.6)";
-            ctx.shadowBlur = 5;
-            const label = prize.type === "money" ? "৳" + prize.value : prize.value as string;
-            ctx.fillText(label, RADIUS - 38, 7);
-            ctx.shadowBlur = 0;
+            ctx.textBaseline = "middle";
+            ctx.fillStyle = isDark ? "#F7F3EC" : "#111111";
+            ctx.font = prize.type === "money"
+                ? '500 16px "Cormorant Garamond", Georgia, serif'
+                : '500 10px "Jost", sans-serif';
+            const label = prize.type === "money"
+                ? "৳" + prize.value
+                : (prize.value as string).toUpperCase();
+            ctx.fillText(label, RADIUS - 14, 0);
             ctx.restore();
         });
 
         // Outer border
         ctx.beginPath();
         ctx.arc(CX, CY, RADIUS - 1, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(255,255,255,0.12)";
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = "rgba(168, 139, 91, 0.65)";
+        ctx.lineWidth = 1.5;
         ctx.stroke();
 
-        // Center circle
+        // Center medallion
         ctx.beginPath();
         ctx.arc(CX, CY, 30, 0, Math.PI * 2);
-        ctx.fillStyle = "#1a1a2e";
+        ctx.fillStyle = "#111111";
         ctx.fill();
-        ctx.strokeStyle = "rgba(255,255,255,0.25)";
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#D7BE8E";
+        ctx.lineWidth = 1.5;
         ctx.stroke();
-        ctx.font = "22px serif";
+        ctx.font = '18px "Cormorant Garamond", Georgia, serif';
+        ctx.fillStyle = "#D7BE8E";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText("⚡", CX, CY);
+        ctx.fillText("✦", CX, CY);
     }, []);
 
     useEffect(() => {
@@ -183,9 +189,13 @@ const SpinWheelModal: React.FC<SpinWheelModalProps> = ({ open, onClose, userId }
                 }
             };
             animFrameRef.current = requestAnimationFrame(animate);
-        } catch (err: any) {
+        } catch (err) {
             console.error(err);
-            alert(err?.data?.message || "Failed to spin. Please try again.");
+            const apiMessage =
+                typeof err === "object" && err !== null && "data" in err
+                    ? (err as { data?: { message?: string } }).data?.message
+                    : undefined;
+            alert(apiMessage || "Failed to spin. Please try again.");
             setIsSpinning(false);
         }
     };
@@ -197,89 +207,101 @@ const SpinWheelModal: React.FC<SpinWheelModalProps> = ({ open, onClose, userId }
     if (!open) return null;
 
     return (
-        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/90 backdrop-blur-xl">
-            <div
-                className="relative w-full max-w-md mx-4 rounded-3xl overflow-hidden"
-                style={{ background: "#1a1a2e", border: "1px solid rgba(255,255,255,0.08)" }}
-            >
+        <div
+            className="fixed inset-0 z-[110] flex items-center justify-center p-3 sm:p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="spin-wheel-title"
+        >
+            <div className="absolute inset-0 bg-black/45 backdrop-blur-xs" />
+
+            <div className="relative w-full max-w-[400px] max-h-[calc(100dvh-24px)] sm:max-h-[calc(100vh-32px)] overflow-y-auto overflow-x-hidden overscroll-contain bg-white border border-luxury-border shadow-[0_24px_70px_rgba(0,0,0,0.22)]">
                 {/* === Header === */}
-                <div
-                    className="flex items-center justify-between px-6 py-5"
-                    style={{ background: "linear-gradient(135deg, #7c3aed, #a855f7, #ec4899)" }}
-                >
-                    <div className="flex items-center gap-3">
-                        <div
-                            className="w-10 h-10 rounded-full flex items-center justify-center text-xl"
-                            style={{ background: "rgba(255,255,255,0.2)" }}
-                        >
-                            🎰
-                        </div>
-                        <div>
-                            <h2 className="text-white text-xl font-medium tracking-tight">Lucky Spin</h2>
-                            <p className="text-white/70 text-xs mt-0.5">Spin once every 24 hours — free!</p>
-                        </div>
-                    </div>
+                <div className="relative px-5 sm:px-6 pt-6 sm:pt-7 pb-4 sm:pb-5 text-center border-b border-luxury-border">
                     <button
+                        type="button"
                         onClick={onClose}
-                        className="w-8 h-8 rounded-full flex items-center justify-center transition-all"
-                        style={{ background: "rgba(255,255,255,0.15)" }}
-                        onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(255,255,255,0.25)")}
-                        onMouseLeave={(e) => (e.currentTarget.style.background = "rgba(255,255,255,0.15)")}
+                        aria-label="Close lucky spin"
+                        className="absolute top-3 right-3 sm:top-4 sm:right-4 p-1.5 text-luxury-muted hover:text-luxury-ink transition-colors cursor-pointer"
                     >
-                        <X className="w-4 h-4 text-white" />
+                        <X className="w-4 h-4" strokeWidth={1.3} />
                     </button>
+
+                    <p className="text-[9.5px] sm:text-[10px] tracking-[0.24em] uppercase text-luxury-muted mb-1">
+                        Daily Reward
+                    </p>
+                    <h2
+                        id="spin-wheel-title"
+                        className="text-[20px] sm:text-[22px] font-light tracking-[0.06em] uppercase text-luxury-ink"
+                    >
+                        Lucky Spin
+                    </h2>
+                    <p className="text-[10.5px] sm:text-[11px] text-luxury-muted mt-1.5">
+                        Spin once every 24 hours — free!
+                    </p>
                 </div>
 
                 {/* === Body === */}
-                <div className="px-6 pt-6 pb-7">
-
+                <div className="px-4 sm:px-6 pt-5 sm:pt-6 pb-5 sm:pb-6">
                     {/* Prize preview strip */}
-                    <div className="flex gap-2 overflow-x-auto pb-2 mb-6 scrollbar-hide"
-                        style={{ scrollbarWidth: "none" }}>
+                    <div
+                        className="flex gap-2 overflow-x-auto pb-2 mb-5 sm:mb-6"
+                        style={{ scrollbarWidth: "none" }}
+                    >
                         {prizes.map((p, i) => (
                             <div
                                 key={i}
-                                className="flex-shrink-0 flex flex-col items-center gap-1 px-3 py-2 rounded-xl text-xs"
-                                style={{
-                                    background: `linear-gradient(135deg, ${p.colors[0]}22, ${p.colors[1]}33)`,
-                                    border: `1px solid ${p.colors[1]}55`,
-                                    minWidth: 58,
-                                }}
+                                className="flex-shrink-0 flex flex-col items-center justify-center gap-1 px-3 py-2 border border-luxury-border bg-[#FAFAFA]"
+                                style={{ minWidth: 60 }}
                             >
-                                <span className="text-lg">{p.icon}</span>
-                                <span className="text-white font-medium text-xs">
+                                {p.image ? (
+                                    <img
+                                        src={p.image}
+                                        alt={p.value as string}
+                                        className="w-8 h-8 object-contain"
+                                    />
+                                ) : (
+                                    <span
+                                        className="text-[16px] leading-8 text-[#8A6D3B]"
+                                        style={{ fontFamily: "var(--font-serif)" }}
+                                    >
+                                        ৳
+                                    </span>
+                                )}
+                                <span className="text-[10px] tracking-[0.06em] uppercase text-luxury-ink font-medium">
                                     {p.type === "money" ? <>৳{p.value}</> : p.value as string}
                                 </span>
                             </div>
                         ))}
                     </div>
 
-                    {/* Wheel */}
-                    <div className="relative mx-auto mb-6" style={{ width: 300, height: 300 }}>
-                        {/* Pulsing ring */}
+                    {/* Wheel — scales fluidly with the viewport */}
+                    <div className="relative mx-auto mb-6 w-full max-w-[280px] sm:max-w-[300px] aspect-square">
+                        {/* Subtle frame */}
                         <div
-                            className="absolute rounded-full animate-pulse"
-                            style={{
-                                inset: -8,
-                                background: "conic-gradient(#f59e0b,#ef4444,#8b5cf6,#06b6d4,#10b981,#f97316,#ec4899,#3b82f6,#84cc16,#f59e0b)",
-                                zIndex: 0,
-                            }}
+                            className="absolute rounded-full border border-luxury-border bg-[#FAFAFA]"
+                            style={{ inset: "-3.5%", zIndex: 0 }}
                         />
                         <div
-                            className="absolute rounded-full"
-                            style={{ inset: -4, background: "#1a1a2e", zIndex: 1 }}
+                            className="absolute rounded-full border border-[#D7BE8E]/60 bg-white"
+                            style={{ inset: "-1.7%", zIndex: 1 }}
                         />
 
                         {/* Canvas */}
                         <div className="absolute inset-0 rounded-full overflow-hidden" style={{ zIndex: 2 }}>
-                            <canvas ref={canvasRef} width={300} height={300} className="w-full h-full" />
+                            <canvas
+                                ref={canvasRef}
+                                width={WHEEL_SIZE * 2}
+                                height={WHEEL_SIZE * 2}
+                                className="w-full h-full"
+                            />
                         </div>
 
                         {/* Pointer */}
-                        <div className="absolute z-20 left-1/2 -translate-x-1/2" style={{ top: -20 }}>
-                            <svg width="24" height="32" viewBox="0 0 24 32">
-                                <polygon points="12,0 24,30 12,24 0,30" fill="white" />
-                                <polygon points="12,4 21,28 12,22 3,28" fill="#a855f7" />
+                        <div className="absolute z-20 left-1/2 -translate-x-1/2" style={{ top: "-7%" }}>
+                            <svg className="w-[20px] h-[26px] sm:w-[22px] sm:h-[28px]" viewBox="0 0 22 28">
+                                <polygon points="11,28 0,0 22,0" fill="#111111" />
+                                <polygon points="11,22 4,4 18,4" fill="#D7BE8E" />
                             </svg>
                         </div>
                     </div>
@@ -287,69 +309,61 @@ const SpinWheelModal: React.FC<SpinWheelModalProps> = ({ open, onClose, userId }
                     {/* Win result */}
                     {result && (
                         <div
-                            className="flex items-center justify-center gap-3 mb-5 px-5 py-4 rounded-2xl"
-                            style={{
-                                background: "linear-gradient(135deg, #065f46, #047857)",
-                                border: "1px solid #10b981",
-                                animation: "popIn 0.4s cubic-bezier(0.34,1.56,0.64,1)",
-                            }}
+                            className="text-center mb-4 px-5 py-4 border border-luxury-border bg-[#FAFAFA]"
+                            style={{ animation: "popIn 0.4s cubic-bezier(0.34,1.56,0.64,1)" }}
                         >
-                            <span className="text-2xl">🎉</span>
-                            <div>
-                                <div className="flex items-center gap-1">
-                                    <span className="text-3xl font-medium text-emerald-300 tracking-tight">
-                                        +{result.value}
-                                    </span>
-                                    <TbCurrencyTaka className="w-7 h-7 text-emerald-300" />
-                                </div>
-                                <p className="text-emerald-400 text-sm">Added to your balance instantly!</p>
+                            <p className="text-[9.5px] tracking-[0.2em] uppercase text-luxury-muted mb-1">
+                                You Won
+                            </p>
+                            <div className="flex items-center justify-center gap-1 text-[#1F5E3B]">
+                                <span
+                                    className="text-[28px] font-normal tracking-[0.02em]"
+                                    style={{ fontFamily: "var(--font-serif)" }}
+                                >
+                                    +{result.value}
+                                </span>
+                                <TbCurrencyTaka className="w-5 h-5" strokeWidth={1.5} />
                             </div>
+                            <p className="text-[11px] text-luxury-muted mt-1">
+                                Added to your balance instantly!
+                            </p>
                         </div>
                     )}
 
                     {/* Cant spin message */}
                     {!canSpin && !isSpinning && (
-                        <div
-                            className="text-center py-3 px-4 rounded-xl mb-4 text-sm"
-                            style={{
-                                background: "rgba(245,158,11,0.12)",
-                                border: "1px solid rgba(245,158,11,0.3)",
-                                color: "#fcd34d",
-                            }}
-                        >
-                            ⏰ Come back in 24 hours for your next spin
+                        <div className="flex items-center justify-center gap-2 py-3 px-3 sm:px-4 mb-4 border border-luxury-border bg-[#FAFAFA] text-[10.5px] sm:text-[11px] text-luxury-muted text-center">
+                            <Clock className="w-3.5 h-3.5 shrink-0" strokeWidth={1.3} />
+                            <span>Come back in 24 hours for your next spin</span>
                         </div>
                     )}
 
                     {/* Spin button */}
                     <button
+                        type="button"
                         onClick={spinWheel}
                         disabled={!canSpin || isSpinning || isClaiming}
-                        className="w-full py-4 rounded-2xl font-medium text-lg text-white transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
-                        style={{
-                            background: "linear-gradient(135deg, #7c3aed, #a855f7, #ec4899)",
-                        }}
+                        className="w-full py-3.5 bg-luxury-ink text-white text-[10px] sm:text-[11px] tracking-[0.16em] sm:tracking-[0.22em] uppercase font-medium hover:bg-[#222222] active:scale-[0.99] transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
                     >
                         {isSpinning ? (
-                            <span>Spinning… 🤞</span>
+                            "Spinning…"
                         ) : result ? (
-                            "Spun! Come back tomorrow"
+                            "Spun — Come back tomorrow"
                         ) : (
-                            <span>
-                                Spin Now — Free!
-                                <span className="block text-sm text-white/70 font-normal mt-0.5">
-                                    Win up to ৳60 or a prize!
-                                </span>
-                            </span>
+                            "Spin Now — Free!"
                         )}
                     </button>
 
+                    {!isSpinning && !result && (
+                        <p className="text-center text-[10px] tracking-[0.06em] text-luxury-muted mt-2.5">
+                            Win up to ৳60 or a prize!
+                        </p>
+                    )}
+
                     <button
+                        type="button"
                         onClick={onClose}
-                        className="w-full py-3 mt-3 text-sm transition-colors"
-                        style={{ color: "rgba(255,255,255,0.35)", background: "none", border: "none" }}
-                        onMouseEnter={(e) => (e.currentTarget.style.color = "rgba(255,255,255,0.65)")}
-                        onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(255,255,255,0.35)")}
+                        className="w-full py-3 mt-3 border border-luxury-border bg-white text-luxury-ink text-[10px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.2em] uppercase font-medium hover:border-luxury-ink transition-colors cursor-pointer"
                     >
                         Cancel
                     </button>
@@ -357,17 +371,17 @@ const SpinWheelModal: React.FC<SpinWheelModalProps> = ({ open, onClose, userId }
 
                 {/* Confetti */}
                 {showConfetti && (
-                    <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-3xl z-30">
+                    <div className="absolute inset-0 pointer-events-none overflow-hidden z-30">
                         {Array.from({ length: 40 }).map((_, i) => (
                             <div
                                 key={i}
-                                className="absolute rounded-sm"
+                                className="absolute rounded-[1px]"
                                 style={{
                                     top: -10,
                                     left: Math.random() * 100 + "%",
-                                    width: 6 + Math.random() * 6,
+                                    width: 4 + Math.random() * 4,
                                     height: 6 + Math.random() * 6,
-                                    background: ["#f59e0b", "#ec4899", "#8b5cf6", "#10b981", "#38bdf8", "#f97316"][Math.floor(Math.random() * 6)],
+                                    background: ["#D7BE8E", "#111111", "#8A6D3B", "#C9C2B6", "#1F5E3B", "#EDE7DC"][Math.floor(Math.random() * 6)],
                                     animation: `fall ${0.8 + Math.random() * 0.6}s ease-in ${Math.random() * 0.8}s forwards`,
                                 }}
                             />

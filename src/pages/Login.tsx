@@ -3,15 +3,14 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
 import CommonModal from "@/components/Common/CommonModal";
 import { useLoginMutation } from "@/store/api/auth/authApi";
 import CountryCodeSelect from "@/components/Common/CountryCodeSelect";
 import { useAppDispatch } from "@/hooks/useRedux";
 import { setCredentials } from "@/store/Slices/AuthSlice/authSlice";
 import { toast } from "sonner";
-// import ErrorModal from "@/components/modal/ErrorModal";
 import ErrorModalBlack from "@/components/modal/ErrorModalBlack";
-// import { Socket } from "socket.io-client";
 import { connectSocket } from "@/utils/socket";
 
 const loginSchema = z.object({
@@ -32,9 +31,9 @@ const Login = () => {
 
   const [loginUser, { isLoading }] = useLoginMutation();
   const [countryCode, setCountryCode] = useState("+880");
+  const [showPassword, setShowPassword] = useState(false);
 
   const dispatch = useAppDispatch();
-
   const navigate = useNavigate();
 
   const [modalConfig, setModalConfig] = useState({
@@ -44,33 +43,31 @@ const Login = () => {
   });
   const [errorMessage, setErrorMessage] = useState("");
 
-
-
   const openModal = (title: string, content: string) => {
     setModalConfig({ isOpen: true, title, content });
   };
 
   const onSubmit = async (data: LoginFormInputs) => {
     try {
-      // Combine country code with phone number
       const phoneNumber = `${countryCode}${data.phone}`;
 
-      // Call login API with phone number including country code
       const res = await loginUser({
         phoneNumber,
         password: data.password,
       }).unwrap();
 
-      dispatch(setCredentials({
-        user: {
-          userId: res.data.userId,
-          role: res.data.role,
-          email: res.data.email,
-          _id: res.data.user_id
-        },
-        token: res.data.accessToken,
-        refreshToken: res.data.refreshToken,
-      }))
+      dispatch(
+        setCredentials({
+          user: {
+            userId: res.data.userId,
+            role: res.data.role,
+            email: res.data.email,
+            _id: res.data.user_id,
+          },
+          token: res.data.accessToken,
+          refreshToken: res.data.refreshToken,
+        })
+      );
 
       connectSocket(res.data.accessToken);
 
@@ -79,126 +76,157 @@ const Login = () => {
     } catch (err: any) {
       console.error("Login failed", err);
 
-      const errorMessage =
+      const msg =
         err?.data?.message ||
         err?.data?.errorSources?.[0]?.message ||
         "Login failed. Please try again.";
 
-      setErrorMessage(errorMessage);
+      setErrorMessage(msg);
     }
   };
 
   return (
-    <div className="flex justify-center max-w-[500px] mx-auto h-auto scroll-y-auto">
-      <div className="w-full p-6 shadow-md">
-        <h2 className="text-2xl font-semibold text-center">Login</h2>
-        <form onSubmit={handleSubmit(onSubmit)} className="mt-4">
-          {/* Modern Phone Number Field */}
-          <div className="mb-6">
-            <label className="block text-md font-medium text-gray-700 mb-3">
-              Phone Number
-            </label>
-
-            <div className="flex items-center bg-white border border-gray-300 rounded-2xl overflow-hidden focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500 transition-all duration-200">
-
-              {/* Country Code Selector */}
-              <div className="pl-5 pr-3 border-r border-gray-200">
-                <CountryCodeSelect
-                  value={countryCode}
-                  onChange={setCountryCode}
-                />
-              </div>
-
-              {/* Phone Input */}
-              <input
-                type="tel"
-                {...register("phone")}
-                placeholder="1XXXXXXXXX"
-                className="flex-1 bg-transparent px-4 py-4 text-lg font-medium focus:outline-none placeholder:text-gray-400"
-              />
-            </div>
-
-            {errors.phone && (
-              <p className="text-red-500 text-sm mt-2 ml-1">
-                {errors.phone.message}
-              </p>
-            )}
-          </div>
-
-          {/* Password Field */}
-          <div className="mb-4">
-            <label className="block text-md font-medium text-gray-700 mb-3">
-              Password
-            </label>
-            <input
-              type="password"
-              {...register("password")}
-              className="w-full p-2 border border-gray-400 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
-            {errors.password && (
-              <p className="text-red-500 text-sm">{errors.password.message}</p>
-            )}
-          </div>
-
-          <div className="my-7">
-            <p>
-              <Link to="/forgot-password" className="text-blue-500">
-                Forgot Password?
-              </Link>
-            </p>
-          </div>
-
-          {/* Submit Button */}
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="w-full cursor-pointer bg-mercadoPrimary text-black/80 text-xl font-bold p-2 rounded-md hover:bg-mercadoPrimary/80 hover:drop-shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {isLoading ? "Signing In..." : "Sign In"}
-          </button>
-        </form>
-        <div className="mt-12 mb-4 flex flex-col gap-5">
-          <h1 className="text-lg font-bold">Don't have an account?</h1>
-          <p className="text-md">
-            Create one and join Freedom to view your orders and earn Freedom
-            rewards
-          </p>
-          <Link
-            to="/signup"
-            className="w-full cursor-pointer border-2 text-black border-black text-xl text-center font-bold p-2 rounded-md hover:border-mercadoSecondary hover:bg-mercadoSecondary hover:text-white transition-colors"
-          >
-            Register
-          </Link>
-        </div>
-        <p>
-          By creating an account, you agree to our{" "}
-          <span
-            onClick={() =>
-              openModal("Terms & Conditions", "Terms & Conditions Content")
-            }
-            className="underline me-1 text-blue-500 cursor-pointer"
-          >
-            Terms & Conditions,
-          </span>
-          <span
-            onClick={() =>
-              openModal("Privacy Policy", "Privacy Policy Content")
-            }
-            className="underline text-blue-500 cursor-pointer"
-          >
-            Privacy Policy
-          </span>{" "}
-          and{" "}
-          <span
-            onClick={() =>
-              openModal("Agreement", "Agreement Content")
-            }
-            className="underline text-blue-500 cursor-pointer"
-          >
-            Agreement
-          </span>
+    <div className="min-h-[82vh] bg-white text-luxury-ink px-6 pt-10 pb-14 max-w-[500px] mx-auto">
+      {/* Editorial Header */}
+      <div className="text-center mb-9">
+        <p className="text-[10px] tracking-[0.24em] uppercase text-luxury-muted mb-2">
+          Member Access
+        </p>
+        <h1 className="text-[26px] leading-[1.2] tracking-[0.08em] font-light uppercase text-luxury-ink">
+          Sign In
+        </h1>
+        <p className="text-[12px] text-luxury-muted mt-2">
+          Enter your credentials to access your De Beers atelier
         </p>
       </div>
+
+      {/* Form */}
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+        {/* Phone Number Field */}
+        <div>
+          <label className="block text-[10px] tracking-[0.18em] uppercase text-luxury-ink mb-2">
+            Phone Number
+          </label>
+          <div className="flex items-center bg-white border border-luxury-border focus-within:border-luxury-ink transition-colors">
+            <div className="pl-3 pr-2 border-r border-luxury-border">
+              <CountryCodeSelect
+                value={countryCode}
+                onChange={setCountryCode}
+              />
+            </div>
+            <input
+              type="tel"
+              {...register("phone")}
+              placeholder="1XXXXXXXXX"
+              className="flex-1 bg-transparent px-3.5 py-3 text-[14px] text-luxury-ink placeholder:text-luxury-muted/60 focus:outline-none"
+            />
+          </div>
+          {errors.phone && (
+            <p className="text-[#7A1F2B] text-[11px] mt-1.5">
+              {errors.phone.message}
+            </p>
+          )}
+        </div>
+
+        {/* Password Field */}
+        <div>
+          <label className="block text-[10px] tracking-[0.18em] uppercase text-luxury-ink mb-2">
+            Password
+          </label>
+          <div className="relative flex items-center bg-white border border-luxury-border focus-within:border-luxury-ink transition-colors">
+            <input
+              type={showPassword ? "text" : "password"}
+              {...register("password")}
+              placeholder="Enter password"
+              className="w-full bg-transparent px-3.5 py-3 pr-11 text-[14px] text-luxury-ink placeholder:text-luxury-muted/60 focus:outline-none"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              className="absolute right-3 p-1 text-luxury-muted hover:text-luxury-ink transition-colors cursor-pointer"
+            >
+              {showPassword ? (
+                <EyeOff className="w-4 h-4" strokeWidth={1.3} />
+              ) : (
+                <Eye className="w-4 h-4" strokeWidth={1.3} />
+              )}
+            </button>
+          </div>
+          {errors.password && (
+            <p className="text-[#7A1F2B] text-[11px] mt-1.5">
+              {errors.password.message}
+            </p>
+          )}
+        </div>
+
+        <div className="flex justify-end">
+          <Link
+            to="/forgot-password"
+            className="text-[11px] tracking-[0.06em] text-luxury-muted hover:text-luxury-ink border-b border-transparent hover:border-luxury-ink transition-colors"
+          >
+            Forgot Password?
+          </Link>
+        </div>
+
+        {/* Submit Button */}
+        <button
+          type="submit"
+          disabled={isLoading}
+          className="w-full py-3.5 bg-luxury-ink text-white text-[11px] tracking-[0.22em] uppercase font-medium hover:bg-[#222222] transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {isLoading ? "Signing In..." : "Sign In"}
+        </button>
+      </form>
+
+      {/* Register Section */}
+      <div className="mt-10 pt-8 border-t border-luxury-border text-center">
+        <h2 className="text-[13px] tracking-[0.14em] uppercase font-normal text-luxury-ink">
+          New to De Beers?
+        </h2>
+        <p className="text-[12px] text-luxury-muted mt-2 mb-5 leading-relaxed max-w-[290px] mx-auto">
+          Create a member account to view your orders, participate in curations,
+          and earn exclusive rewards.
+        </p>
+        <Link
+          to="/signup"
+          className="block w-full py-3.5 border border-luxury-ink text-luxury-ink text-[11px] tracking-[0.22em] uppercase font-medium hover:bg-luxury-ink hover:text-white transition-colors"
+        >
+          Create Account
+        </Link>
+      </div>
+
+      {/* Legal Notice */}
+      <p className="mt-7 text-[10.5px] leading-[1.6] text-luxury-muted text-center">
+        By signing in, you agree to our{" "}
+        <button
+          type="button"
+          onClick={() =>
+            openModal("Terms & Conditions", "Terms & Conditions Content")
+          }
+          className="underline text-luxury-ink cursor-pointer"
+        >
+          Terms &amp; Conditions
+        </button>
+        ,{" "}
+        <button
+          type="button"
+          onClick={() => openModal("Privacy Policy", "Privacy Policy Content")}
+          className="underline text-luxury-ink cursor-pointer"
+        >
+          Privacy Policy
+        </button>{" "}
+        and{" "}
+        <button
+          type="button"
+          onClick={() => openModal("Agreement", "Agreement Content")}
+          className="underline text-luxury-ink cursor-pointer"
+        >
+          Agreement
+        </button>
+        .
+      </p>
+
       <ErrorModalBlack
         isOpen={!!errorMessage}
         message={errorMessage}

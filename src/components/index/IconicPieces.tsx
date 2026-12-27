@@ -104,7 +104,7 @@ const IconicPieces = () => {
 
       {/* Product Card */}
       <Link to={isLoggedIn ? "/task" : "/login"} className="block group">
-        <div className="w-full aspect-square bg-[#F7F7F7] flex items-center justify-center overflow-hidden">
+        <div className="w-full aspect-square bg-luxury-bg flex items-center justify-center overflow-hidden">
           <img
             key={current.id}
             src={current.image}

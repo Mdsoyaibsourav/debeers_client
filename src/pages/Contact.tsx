@@ -1,56 +1,101 @@
 import { BsTelegram } from "react-icons/bs";
 import { IoLogoWhatsapp } from "react-icons/io";
-// import Score from "./Score";
-
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 
 const Contact = () => {
   return (
-    <div>
-      <div className="relative bg-[url('/src/assets/contact/contact.jpg')] h-[680px] bg-cover bg-center flex items-center justify-center">
-        {/* Optional overlay */}
-        <div className="absolute inset-0 bg-black/45" />
+    <div className="min-h-[82vh] bg-white text-luxury-ink max-w-[500px] mx-auto">
+      {/* Editorial Header Banner */}
+      <section className="px-6 pt-12 pb-10 text-center bg-[#0B162C] text-white">
+        <p className="text-[10px] tracking-[0.24em] uppercase text-white/65 mb-2.5">
+          Client Care
+        </p>
+        <h1
+          className="text-[28px] leading-[1.2] tracking-[0.06em] font-normal uppercase"
+          style={{ fontFamily: "var(--font-serif)" }}
+        >
+          Juwelo Concierge
+        </h1>
+        <p className="text-[12.5px] text-white/80 leading-relaxed mt-3 max-w-[320px] mx-auto">
+          Our dedicated specialists are available to assist with your curated
+          selections, account inquiries, and private member services.
+        </p>
+      </section>
 
-        {/* Middle Text Box */}
-        <div className="relative z-10  mx-8 px-4 py-10 max-w-2xl rounded-lg shadow-xl text-center">
-          <h2 className="text-4xl text-white font-semibold mb-5">
-            Mercado Livre Help Center
-          </h2>
-
-          <p className="text-white text-lg leading-relaxed">
-            Our car parts is more than an accessory—it’s an expression of identity,
-            emotion, and timeless elegance. Each piece is thoughtfully designed to
-            celebrate life’s most precious moments with grace and sophistication.
+      {/* Contact Channels */}
+      <section className="px-6 py-10 space-y-4">
+        <div className="text-center mb-6">
+          <p className="text-[10px] tracking-[0.22em] uppercase text-luxury-muted mb-1">
+            Direct Channels
           </p>
+          <h2 className="text-[18px] font-light tracking-[0.06em] uppercase text-luxury-ink">
+            Connect With Us
+          </h2>
         </div>
-      </div>
-      {/* score div  */}
-      <div>
-        {/* <Score /> */}
-      </div>
 
-      <div className="mb-12">
-        <h1 className="mt-5 text-2xl font-semibold">Knowledge Base</h1>
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group flex items-center justify-between p-5 border border-luxury-border bg-white hover:border-luxury-ink transition-colors"
+        >
+          <div className="flex items-center gap-4">
+            <div className="w-11 h-11 bg-[#F7F7F7] flex items-center justify-center text-luxury-ink">
+              <BsTelegram className="w-5 h-5" />
+            </div>
+            <div>
+              <p className="text-[12px] tracking-[0.16em] uppercase font-medium text-luxury-ink">
+                Telegram Support
+              </p>
+              <p className="text-[11.5px] text-luxury-muted mt-0.5">
+                Instant messaging · 24/7 response
+              </p>
+            </div>
+          </div>
+          <ArrowRight
+            className="w-4 h-4 text-luxury-muted group-hover:text-luxury-ink group-hover:translate-x-0.5 transition-all"
+            strokeWidth={1.3}
+          />
+        </a>
 
-        <div className="p-8 border-black border-2 mt-12">
-          <div className="transition">
-            <a
-              href=""
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex justify-center items-center gap-2 cursor-pointer"
-            >
-              <BsTelegram className="w-12 h-12" />
-            </a>
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group flex items-center justify-between p-5 border border-luxury-border bg-white hover:border-luxury-ink transition-colors"
+        >
+          <div className="flex items-center gap-4">
+            <div className="w-11 h-11 bg-[#F7F7F7] flex items-center justify-center text-luxury-ink">
+              <IoLogoWhatsapp className="w-5 h-5" />
+            </div>
+            <div>
+              <p className="text-[12px] tracking-[0.16em] uppercase font-medium text-luxury-ink">
+                WhatsApp Concierge
+              </p>
+              <p className="text-[11.5px] text-luxury-muted mt-0.5">
+                Private assistance · Daily hours
+              </p>
+            </div>
           </div>
+          <ArrowRight
+            className="w-4 h-4 text-luxury-muted group-hover:text-luxury-ink group-hover:translate-x-0.5 transition-all"
+            strokeWidth={1.3}
+          />
+        </a>
+
+        {/* Knowledge Base Link */}
+        <div className="pt-6 text-center">
+          <Link
+            to="/help"
+            className="inline-block text-[11px] tracking-[0.14em] uppercase text-luxury-ink border-b border-luxury-ink pb-0.5 hover:opacity-60 transition-opacity"
+          >
+            Visit Help &amp; FAQs
+          </Link>
         </div>
-        <div className="p-8 border-black border-2 mt-12">
-          <div className="flex justify-center items-center gap-2">
-            <IoLogoWhatsapp className="w-12 h-12" />
-          </div>
-        </div>
-      </div>
+      </section>
     </div>
-  )
-}
+  );
+};
 
-export default Contact
+export default Contact;

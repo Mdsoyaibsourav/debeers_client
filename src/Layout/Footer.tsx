@@ -22,7 +22,7 @@ const Footer: React.FC = () => {
             className="text-[20px] leading-none tracking-[0.22em] font-medium uppercase"
             style={{ fontFamily: "var(--font-serif)" }}
           >
-            JUWELO
+            DE BEERS
           </span>
           <span className="text-[8px] tracking-[0.42em] uppercase text-luxury-muted mt-1 pl-[0.42em]">
             LONDON
@@ -47,7 +47,7 @@ const Footer: React.FC = () => {
 
         {/* Copyright */}
         <p className="mt-7 pt-5 w-full border-t border-luxury-border/70 text-[10px] tracking-[0.1em] uppercase text-luxury-muted">
-          &copy; {new Date().getFullYear()} Juwelo. All rights reserved.
+          &copy; {new Date().getFullYear()} De Beers. All rights reserved.
         </p>
       </div>
     </footer>

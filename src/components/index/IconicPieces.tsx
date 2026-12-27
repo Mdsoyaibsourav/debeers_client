@@ -18,10 +18,10 @@ interface IconicPiece {
 const pieces: IconicPiece[] = [
   {
     id: 1,
-    name: "Lotus by Juwelo white gold diamond stud earrings",
+    name: "Lotus by DE BEERS white gold diamond stud earrings",
     price: "$12,000",
     image: iconicEarrings,
-    alt: "Lotus white gold diamond stud earrings",
+    alt: "Lotus by DE BEERS white gold diamond stud earrings",
   },
   {
     id: 2,

@@ -293,7 +293,7 @@ const Navbar = () => {
               className="text-[22px] leading-none tracking-[0.22em] font-medium uppercase"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              JUWELO
+              DE BEERS
             </span>
             <span className="text-[8px] tracking-[0.42em] uppercase text-luxury-muted mt-0.5 pl-[0.42em]">
               LONDON

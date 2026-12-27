@@ -1,14 +1,11 @@
 import { Link } from "react-router-dom";
 import iconicRing from "@/assets/jewelry/iconic-ring.jpg";
-import gridHoops from "@/assets/jewelry/grid-hoops.jpg";
-import gridStuds from "@/assets/jewelry/grid-studs.jpg";
-import gridDewdrop from "@/assets/jewelry/grid-dewdrop.jpg";
 
 const SolitaireEngagement = () => {
   const isLoggedIn = !!localStorage.getItem("accessToken");
 
   return (
-    <section className="w-full bg-white px-4 pt-2 pb-10">
+    <section className="w-full bg-white px-4 pt-2 pb-12">
       {/* Heading */}
       <h2 className="text-[20px] font-normal tracking-[0.01em] text-luxury-ink mb-5">
         Solitaire &amp; Engagement
@@ -38,52 +35,13 @@ const SolitaireEngagement = () => {
       </div>
 
       {/* Centered Underlined Link */}
-      <div className="text-center py-6">
+      <div className="text-center pt-6">
         <Link
           to={isLoggedIn ? "/task" : "/login"}
           className="inline-block text-[14px] tracking-[0.02em] text-luxury-ink border-b border-luxury-ink pb-0.5 hover:opacity-60 transition-opacity"
         >
           Engagement Rings
         </Link>
-      </div>
-
-      {/* Secondary Festive Midnight Showcase */}
-      <div className="relative w-full aspect-[4/3.4] overflow-hidden bg-gradient-to-b from-[#071022] via-[#102243] to-[#233D6B] flex flex-col items-center justify-center px-6">
-        <div className="pointer-events-none absolute inset-0 opacity-65">
-          <span className="absolute top-[16%] left-[22%] w-1 h-1 rounded-full bg-white" />
-          <span className="absolute top-[24%] right-[18%] w-0.5 h-0.5 rounded-full bg-white/80" />
-          <span className="absolute top-[12%] right-[42%] w-1 h-1 rounded-full bg-[#DCE6F8]" />
-        </div>
-
-        <div className="relative z-10 flex items-end justify-center gap-3 mb-3">
-          <div className="w-20 h-20 rounded-full bg-white/95 p-2 shadow-[0_14px_30px_rgba(0,0,0,0.4)]">
-            <img
-              src={gridHoops}
-              alt="Diamond hoop earrings"
-              className="w-full h-full object-contain rounded-full"
-            />
-          </div>
-          <div className="w-24 h-24 rounded-full bg-white p-2.5 shadow-[0_18px_36px_rgba(0,0,0,0.5)] -translate-y-2">
-            <img
-              src={gridDewdrop}
-              alt="Diamond dewdrop necklace"
-              className="w-full h-full object-contain rounded-full"
-            />
-          </div>
-          <div className="w-20 h-20 rounded-full bg-white/95 p-2 shadow-[0_14px_30px_rgba(0,0,0,0.4)]">
-            <img
-              src={gridStuds}
-              alt="Diamond solitaire studs"
-              className="w-full h-full object-contain rounded-full"
-            />
-          </div>
-        </div>
-
-        <p className="relative z-10 text-[10px] tracking-[0.26em] uppercase text-white/80 mt-2">
-          De Beers · London
-        </p>
-
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#071022] to-transparent" />
       </div>
     </section>
   );

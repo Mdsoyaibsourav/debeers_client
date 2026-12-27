@@ -15,7 +15,7 @@ const Contact = () => {
           className="text-[28px] leading-[1.2] tracking-[0.06em] font-normal uppercase"
           style={{ fontFamily: "var(--font-serif)" }}
         >
-          Juwelo Concierge
+          De Beers Concierge
         </h1>
         <p className="text-[12.5px] text-white/80 leading-relaxed mt-3 max-w-[320px] mx-auto">
           Our dedicated specialists are available to assist with your curated

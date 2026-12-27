@@ -30,7 +30,7 @@ export default function Help() {
           Help &amp; Support
         </h1>
         <p className="text-[12px] text-luxury-muted mt-2 max-w-[300px] mx-auto leading-relaxed">
-          Essential guidance on the Juwelo platform, member curations, and
+          Essential guidance on the De Beers platform, member curations, and
           withdrawals.
         </p>
       </section>
@@ -48,7 +48,7 @@ export default function Help() {
             </AccordionTrigger>
             <AccordionContent className="pb-6 text-[12.5px] text-luxury-muted leading-[1.7] space-y-3">
               <p>
-                1. Juwelo London helps members participate in curated fine
+                1. De Beers London helps members participate in curated fine
                 jewellery showcases with streamlined workflows and rapid order
                 confirmations.
               </p>
@@ -61,7 +61,7 @@ export default function Help() {
                 progress, commissions, and reward tiers clearly.
               </p>
               <p>
-                4. Juwelo connects with regional partners and concierge services
+                4. De Beers connects with regional partners and concierge services
                 for reliable cross-border support.
               </p>
               <p className="pt-1 text-luxury-ink font-medium text-[11px] tracking-[0.12em] uppercase">

@@ -10,7 +10,7 @@ const TrustStats = () => {
     <section className="w-full bg-[#FAFAFA] border-y border-luxury-border px-5 py-10">
       <div className="text-center mb-7">
         <p className="text-[10px] tracking-[0.22em] uppercase text-luxury-muted mb-1.5">
-          Why Choose Juwelo
+          Why Choose De Beers
         </p>
         <h2 className="text-[18px] font-light tracking-[0.06em] uppercase text-luxury-ink">
           Trusted Worldwide

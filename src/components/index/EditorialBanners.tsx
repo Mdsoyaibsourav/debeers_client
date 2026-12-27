@@ -10,7 +10,7 @@ const EditorialBanners = () => {
       <div className="relative w-full aspect-[4/4.3] overflow-hidden bg-[#ECEAE6] group">
         <img
           src={collectionTalisman}
-          alt="Model wearing Juwelo diamond pendant necklace"
+          alt="Model wearing De Beers diamond pendant necklace"
           className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />

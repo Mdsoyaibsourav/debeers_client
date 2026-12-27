@@ -139,7 +139,7 @@ const Navbar = () => {
                         className="text-xl tracking-[0.18em] uppercase font-medium"
                         style={{ fontFamily: "var(--font-serif)" }}
                       >
-                        {isAuthenticated ? user?.name || "Welcome Back" : "JUWELO"}
+                        {isAuthenticated ? user?.name || "Welcome Back" : "DE BEERS"}
                       </div>
                       <div className="text-[11px] tracking-[0.16em] uppercase text-white/60 mt-1">
                         {isAuthenticated

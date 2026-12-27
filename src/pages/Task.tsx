@@ -37,7 +37,7 @@ const Task: React.FC = () => {
       id: 1,
       collection: "Enchanted Lotus",
       image: iconicEarrings,
-      title: "Lotus by Juwelo white gold diamond stud earrings",
+      title: "Lotus by DE BEERS white gold diamond stud earrings",
       reviews: "6,507 Reviews",
     },
     {
@@ -363,7 +363,7 @@ const Task: React.FC = () => {
         </button>
 
         <p className="text-center text-[10px] tracking-[0.12em] uppercase text-luxury-muted pt-2">
-          Ethically Sourced Certified Diamonds · Juwelo London
+          Ethically Sourced Certified Diamonds · De Beers London
         </p>
       </section>
 

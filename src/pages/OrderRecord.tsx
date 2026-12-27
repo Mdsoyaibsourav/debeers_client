@@ -172,7 +172,7 @@ const OrderRecord = () => {
                             isCompleted ? "text-luxury-ink" : "text-[#7A1F2B]"
                           }`}
                         >
-                          {isCompleted ? "Completed" : "Pending"} · Juwelo
+                          {isCompleted ? "Completed" : "Pending"} · De Beers
                         </span>
                       </div>
                       <span className="text-[9.5px] tracking-[0.14em] uppercase text-luxury-muted">

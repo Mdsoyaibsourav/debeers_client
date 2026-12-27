@@ -96,7 +96,7 @@ const Login = () => {
           Sign In
         </h1>
         <p className="text-[12px] text-luxury-muted mt-2">
-          Enter your credentials to access your Juwelo atelier
+          Enter your credentials to access your De Beers atelier
         </p>
       </div>
 
@@ -182,7 +182,7 @@ const Login = () => {
       {/* Register Section */}
       <div className="mt-10 pt-8 border-t border-luxury-border text-center">
         <h2 className="text-[13px] tracking-[0.14em] uppercase font-normal text-luxury-ink">
-          New to Juwelo?
+          New to De Beers?
         </h2>
         <p className="text-[12px] text-luxury-muted mt-2 mb-5 leading-relaxed max-w-[290px] mx-auto">
           Create a member account to view your orders, participate in curations,

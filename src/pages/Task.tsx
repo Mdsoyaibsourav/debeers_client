@@ -359,7 +359,7 @@ const Task: React.FC = () => {
           onClick={handleStartClick}
           className="w-full py-4 bg-luxury-ink text-white text-[12px] tracking-[0.22em] uppercase font-medium hover:bg-[#222222] active:scale-[0.99] transition-all cursor-pointer"
         >
-          Start {completedCount}/{totalCount}
+          Grab Order {completedCount}/{totalCount}
         </button>
 
         <p className="text-center text-[10px] tracking-[0.12em] uppercase text-luxury-muted pt-2">

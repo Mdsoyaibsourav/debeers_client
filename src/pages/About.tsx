@@ -1,6 +1,6 @@
 import { ArrowRight, ChevronRight, Clock, Gift, ShieldCheck, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
-import aboutImage from "@/assets/jewelry/collection-talisman.jpg";
+import aboutImage from "@/assets/jewelry/hero-snowglobe.jpg";
 
 const highlights = [
   { value: "5%", label: "Upline Commission" },

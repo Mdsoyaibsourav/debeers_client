@@ -4,128 +4,202 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-
-import { ChevronRight } from 'lucide-react';
-import aboutImage from "@/assets/about/about.jpg";
+import { ChevronRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function AboutUs() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-[82vh] bg-white text-luxury-ink max-w-[500px] mx-auto">
       {/* Breadcrumb */}
-      <div className="max-w-6xl mx-auto px-4 py-4">
-        <div className="flex items-center text-sm text-gray-600">
-          <span className="hover:text-gray-900 cursor-pointer">Home</span>
-          <ChevronRight className="w-4 h-4 mx-2" />
-          <span className="text-gray-900">About Us</span>
+      <div className="px-5 py-3.5 border-b border-luxury-border">
+        <div className="flex items-center text-[10.5px] tracking-[0.14em] uppercase text-luxury-muted">
+          <Link to="/" className="hover:text-luxury-ink transition-colors">
+            Home
+          </Link>
+          <ChevronRight className="w-3.5 h-3.5 mx-1.5" strokeWidth={1.3} />
+          <span className="text-luxury-ink">About Us</span>
         </div>
       </div>
 
-      {/* Hero Section with Background Image */}
-      <div className="relative h-80 bg-gray-200 overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: `url(${aboutImage})`,
-          }}
+      {/* Editorial Header */}
+      <section className="px-6 pt-12 pb-10 text-center bg-[#0B162C] text-white">
+        <p className="text-[10px] tracking-[0.26em] uppercase text-white/60 mb-2.5">
+          The Maison
+        </p>
+        <h1
+          className="text-[30px] leading-[1.15] tracking-[0.06em] font-normal uppercase"
+          style={{ fontFamily: "var(--font-serif)" }}
         >
-          <div className="absolute inset-0 bg-black/35" />
-        </div>
-        <div className="relative h-full flex items-center justify-center">
-          <h1 className="text-5xl font-bold text-white tracking-wide">About Us</h1>
-        </div>
-      </div>
+          About Us
+        </h1>
+        <p className="text-[12.5px] text-white/75 mt-3 max-w-[300px] mx-auto leading-relaxed">
+          Understanding consultant privileges, cash-in procedures, and exclusive
+          order tiers.
+        </p>
+      </section>
 
       {/* Accordion Section */}
-      <div className="max-w-5xl mx-auto px-6 py-16">
+      <div className="px-6 py-8">
         <Accordion type="single" collapsible className="w-full">
-          <AccordionItem value="consultant-mode" className="border-b last:border-b-0 border-gray-400">
-            <AccordionTrigger className="py-5 text-xl font-semibold hover:no-underline">
-              1. About Consultant Mode
+          <AccordionItem
+            value="consultant-mode"
+            className="border-b border-luxury-border"
+          >
+            <AccordionTrigger className="py-5 text-[12px] tracking-[0.16em] uppercase font-medium text-luxury-ink hover:no-underline">
+              01. Consultant Mode
             </AccordionTrigger>
-            <AccordionContent className="pb-6 text-base text-gray-700 leading-relaxed">
-              Platform users can invite others to join as consultants using an invitation code. Once they join, they become part of your downline.
-              <br /><br />
-              As an upline, you will receive a 5% commission from the earnings of your Senior Consultants in your downline.
-              <br /><br />
-              The commissions earned by the upline are automatically credited to their platform account and can be tracked in the Team Report.
-              <br /><br />
-              All consultants and downlines enjoy the same commission structure and rewards. Building a team does not affect your personal commissions or individual earnings.
+            <AccordionContent className="pb-6 text-[12.5px] text-luxury-muted leading-[1.7] space-y-3">
+              <p>
+                Platform users can invite others to join as consultants using an
+                invitation code. Once they join, they become part of your
+                downline.
+              </p>
+              <p>
+                As an upline, you will receive a{" "}
+                <strong className="text-luxury-ink font-medium">
+                  5% commission
+                </strong>{" "}
+                from the earnings of your Senior Consultants in your downline.
+              </p>
+              <p>
+                The commissions earned by the upline are automatically credited
+                to their platform account and can be tracked in the Team Report.
+              </p>
+              <p>
+                All consultants and downlines enjoy the same commission
+                structure and rewards. Building a team does not affect your
+                personal commissions or individual earnings.
+              </p>
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="cash-in" className="border-b last:border-b-0 border-gray-400">
-            <AccordionTrigger className="py-5 text-xl font-semibold hover:no-underline">
-              2. About Cash In
+          <AccordionItem
+            value="cash-in"
+            className="border-b border-luxury-border"
+          >
+            <AccordionTrigger className="py-5 text-[12px] tracking-[0.16em] uppercase font-medium text-luxury-ink hover:no-underline">
+              02. About Cash In
             </AccordionTrigger>
-            <AccordionContent className="pb-6 text-base text-gray-700 leading-relaxed">
-              Cash-in can be completed through the “Contact Us” page. Simply slide the “Start” button to be redirected to the online Cash-In Client Service, where you will receive assistance with the remittance process.
-              <br /><br />
-              <strong>Cash-In Steps:</strong>
-              <br />
-              • Transfer the specified amount to the account number provided by the platform’s Client Service.
-              <br />
-              • Submit a screenshot of the successful transaction for verification.
-              <br />
-              • Ensure that the recipient’s name and the transfer amount match the details provided by Client Support.
-              <br /><br />
-              <strong>Important Notes:</strong>
-              <br />
-              • If you encounter any issues during the cash-in process, please contact the on-duty online Client Service for assistance.
-              <br />
-              • The platform may update its cash-in account details from time to time. Always verify the latest account information before making a transfer.
-              <br />
-              • Due to high transaction volumes, carefully double-check the account details to avoid errors.
-              <br />
-              • For any questions or assistance, please contact the platform’s online Client Service.
+            <AccordionContent className="pb-6 text-[12.5px] text-luxury-muted leading-[1.7] space-y-3">
+              <p>
+                Cash-in can be completed through the &ldquo;Contact Us&rdquo;
+                page, where Client Service provides assistance with the
+                remittance process.
+              </p>
+              <p className="text-luxury-ink font-medium text-[11px] tracking-[0.12em] uppercase pt-1">
+                Cash-In Steps
+              </p>
+              <ul className="list-disc pl-5 space-y-1.5">
+                <li>
+                  Transfer the specified amount to the account number provided
+                  by Client Service.
+                </li>
+                <li>
+                  Submit a screenshot of the successful transaction for
+                  verification.
+                </li>
+                <li>
+                  Ensure the recipient&apos;s name and transfer amount match the
+                  provided details.
+                </li>
+              </ul>
+              <p className="text-luxury-ink font-medium text-[11px] tracking-[0.12em] uppercase pt-1">
+                Important Notes
+              </p>
+              <ul className="list-disc pl-5 space-y-1.5">
+                <li>
+                  If you encounter any issues, please contact online Client
+                  Service.
+                </li>
+                <li>
+                  Account details may be updated periodically. Always verify the
+                  latest details before making a transfer.
+                </li>
+                <li>
+                  Double-check all account details carefully to avoid errors.
+                </li>
+              </ul>
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="frozen" className="border-b last:border-b-0 border-gray-400">
-            <AccordionTrigger className="py-5 text-xl font-semibold hover:no-underline">
-              3. About Frozen
+          <AccordionItem
+            value="frozen"
+            className="border-b border-luxury-border"
+          >
+            <AccordionTrigger className="py-5 text-[12px] tracking-[0.16em] uppercase font-medium text-luxury-ink hover:no-underline">
+              03. About Frozen Orders
             </AccordionTrigger>
-            <AccordionContent className="pb-6 text-base text-gray-700 leading-relaxed">
-              Promotion are not submitted after receiving a order will be in "Processing". All you need to do is sliding the "start" button to complete the outstanding Promotion. The Promotion will be temporarily frozen because you have been assigned a Exclusive promotion by the system. After you complete the Exclusive promotion, that task will be release.
-              <br /><br />
-              <strong>Note:</strong> If you are unable to complete the Exclusive promotion within 72 hours, your account Honor Score will be lowered and you will have to cash in 50% of the insufficient amount in order to lift the freeze status.
+            <AccordionContent className="pb-6 text-[12.5px] text-luxury-muted leading-[1.7] space-y-3">
+              <p>
+                Promotions not submitted after receiving an order remain in
+                &ldquo;Processing&rdquo;. Simply complete the outstanding
+                promotion to proceed. A promotion may be temporarily frozen when
+                assigned an exclusive system promotion — once completed, the
+                task is released.
+              </p>
+              <p>
+                <strong className="text-luxury-ink font-medium">Note:</strong>{" "}
+                If you are unable to complete the exclusive promotion within 72
+                hours, your account Honor Score will be lowered and a 50% cash
+                in of the insufficient amount is required to lift the freeze
+                status.
+              </p>
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="orders" className="border-b last:border-b-0 border-gray-400">
-            <AccordionTrigger className="py-5 text-xl font-semibold hover:no-underline">
-              4. About Orders
+          <AccordionItem
+            value="orders"
+            className="border-b border-luxury-border"
+          >
+            <AccordionTrigger className="py-5 text-[12px] tracking-[0.16em] uppercase font-medium text-luxury-ink hover:no-underline">
+              04. About Orders
             </AccordionTrigger>
-            <AccordionContent className="pb-6 text-base text-gray-700 leading-relaxed space-y-6">
+            <AccordionContent className="pb-6 text-[12.5px] text-luxury-muted leading-[1.7] space-y-5">
               <div>
-                <strong>1. Falcon Order</strong>
-                <br />
-                A Smart Falcon Order is a reward that allows all Consultant to earn more profit and is developed by traders, so members and Consultant can earn up to 3 times the Incentive. This is very rare and Consultant only have Zero (0-2) to two (maximum) chances in each round to get this reward.
+                <p className="text-luxury-ink font-medium text-[11px] tracking-[0.12em] uppercase mb-1.5">
+                  1. Falcon Order
+                </p>
+                <p>
+                  A Smart Falcon Order allows consultants to earn up to 3x the
+                  incentive. This is very rare, with 0 to 2 maximum chances in
+                  each round.
+                </p>
               </div>
 
               <div>
-                <strong>2. Premium Order</strong>
-                <br />
-                A Premium Order offers 6x–7x profit opportunities. These orders usually involve higher-value products and provide a greater chance of earning significant profits.
-                <br /><br />
-                If you receive a Premium Order while snatching on a user account, it is very important to complete and submit it properly to finish the snatch successfully.
-                <br /><br />
-                This is a special type of order that does not appear all the time. Its value and benefits can only be fully understood after submitting and completing the snatch. The opportunity to receive this Premium Order usually comes at the final stage of the snatching process.
+                <p className="text-luxury-ink font-medium text-[11px] tracking-[0.12em] uppercase mb-1.5">
+                  2. Premium Order
+                </p>
+                <p>
+                  A Premium Order offers 6x–7x profit opportunities involving
+                  higher-value creations. When assigned, submit and complete it
+                  properly to finish the round successfully.
+                </p>
               </div>
 
               <div>
-                <strong>3. Luxury Order</strong>
-                <p><strong>Why have Luxury promotion? <br /></strong>
-                  Suppliers want to increase the exposure of their attraction Promotion package and also want to attract more agents to help increase the visibility of their attraction Promotion package, which can help them increase sales and Promotion rate, so they create Exclusive promotion.</p>
-                <br />
-                A Luxury Order appears when the snatching amount becomes significantly higher. After upgrading your level to VIP Level 5, this type of order may be displayed in your account.
-                <br /><br />
-                To complete a Luxury Order, you must submit it properly. It is available only at the highest level and is considered the final stage within the system.
-                <br /><br />
-                Luxury Orders are very rare, with only a 0.1% chance of appearing after upgrading to VIP Level 5.
+                <p className="text-luxury-ink font-medium text-[11px] tracking-[0.12em] uppercase mb-1.5">
+                  3. Luxury Order
+                </p>
+                <p>
+                  Luxury Orders appear at higher tiers after upgrading to VIP
+                  Level 5. These exclusive promotions are exceptionally rare
+                  (0.1% chance) and represent the highest stage within the
+                  system.
+                </p>
               </div>
             </AccordionContent>
           </AccordionItem>
         </Accordion>
+
+        <div className="pt-8 text-center">
+          <Link
+            to="/contact"
+            className="inline-block px-8 py-3 border border-luxury-ink text-luxury-ink text-[11px] tracking-[0.2em] uppercase font-medium hover:bg-luxury-ink hover:text-white transition-colors"
+          >
+            Contact Concierge
+          </Link>
+        </div>
       </div>
     </div>
   );

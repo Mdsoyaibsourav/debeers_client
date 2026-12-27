@@ -1,27 +1,21 @@
 import FestiveHero from "@/components/index/FestiveHero";
-import IconicPieces from "@/components/index/IconicPieces";
-import EditorialBanners from "@/components/index/EditorialBanners";
-import CollectionsCarousel from "@/components/index/CollectionsCarousel";
-import GiftsForHer from "@/components/index/GiftsForHer";
+import TrustStats from "@/components/index/TrustStats";
+import SignatureShowcase from "@/components/index/SignatureShowcase";
+import EditorialFeature from "@/components/index/EditorialFeature";
+import QualityAndTestimonial from "@/components/index/QualityAndTestimonial";
 import SolitaireEngagement from "@/components/index/SolitaireEngagement";
-// import Grab from "@/components/index/Grab";
 
 const Index = () => {
   return (
     <div className="w-full flex flex-col bg-white">
-      {/* <Grab /> */}
-      {/* <WhyChoose />
-      <Flexibility />
-      <Quality />
-      <Excellent />
-      <Extra />
-      <TopPicks /> */}
       <FestiveHero />
-      <IconicPieces />
-      <EditorialBanners />
-      <CollectionsCarousel />
-      <GiftsForHer />
-      <SolitaireEngagement />
+      <TrustStats />
+      <SignatureShowcase />
+      <EditorialFeature />
+      <QualityAndTestimonial />
+      <div className="pt-12">
+        <SolitaireEngagement />
+      </div>
     </div>
   );
 };

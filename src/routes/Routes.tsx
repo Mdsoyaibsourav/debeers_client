@@ -5,7 +5,7 @@ import Contact from "../pages/Contact";
 import NotFound from "../pages/NotFound";
 import Login from "@/pages/Login";
 import Signup from "@/pages/Signup";
-import Services from "@/pages/Services";
+// import Services from "@/pages/Services";
 // import ForgotPassword from "@/pages/ForgotPassword";
 import Index from "@/pages/Index";
 import Task from "@/pages/Task";

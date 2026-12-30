@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Pause, Play } from "lucide-react";
-import heroVideo from "@/assets/videos/aa0dcc77-28d6-41ec-89e4-21eeb8f5eaa1.webm";
+// import heroVideo from "@/assets/videos/aa0dcc77-28d6-41ec-89e4-21eeb8f5eaa1.webm";
 
 const HERO_VIDEO_BASE = "https://media.debeers.com/v/debeers/mobile-festive-homepage-4x5";
 
@@ -41,7 +41,7 @@ const FestiveHero = () => {
           <source src={`${HERO_VIDEO_BASE}/vp9480p`} type="video/webm" />
           <source src={`${HERO_VIDEO_BASE}/mp4_480p`} type="video/mp4" />
           {/* Local fallback if the CDN is unavailable */}
-          <source src={heroVideo} type="video/webm" />
+          {/* <source src={heroVideo} type="video/webm" /> */}
         </video>
 
         {/* Center play/pause button — visible when paused, revealed on hover while playing */}

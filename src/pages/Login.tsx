@@ -138,7 +138,11 @@ const Login = () => {
               type={showPassword ? "text" : "password"}
               {...register("password")}
               placeholder="Enter password"
-              className="w-full bg-transparent px-3.5 py-3 pr-11 text-[14px] text-luxury-ink placeholder:text-luxury-muted/60 focus:outline-none"
+              className={`w-full h-[46px] bg-transparent px-3.5 pr-11 text-luxury-ink placeholder:font-sans placeholder:text-[14px] placeholder:font-normal placeholder:tracking-normal placeholder:text-luxury-muted/60 focus:outline-none ${
+                showPassword
+                  ? "font-sans text-[14px] font-normal tracking-normal"
+                  : "font-['Verdana',sans-serif] text-[22px] font-bold tracking-[0.2em]"
+              }`}
             />
             <button
               type="button"

@@ -20,47 +20,46 @@ const pieces: IconicPiece[] = [
   {
     id: 1,
     name: "Lotus by DE BEERS white gold diamond stud earrings",
-    price: "৳12,000",
+    price: "$12,000",
     image: lotusWhiteGoldStuds,
     alt: "Lotus by DE BEERS white gold diamond stud earrings",
   },
   {
     id: 2,
     name: "Lotus by DE BEERS white gold diamond ring",
-    price: "৳8,700",
+    price: "$8,700",
     image: lotusWhiteGoldRing,
     alt: "Lotus by DE BEERS white gold diamond ring",
   },
   {
     id: 3,
     name: "Lotus by DE BEERS ring in rose gold",
-    price: "৳8,200",
+    price: "$8,200",
     image: lotusRoseGoldRing,
     alt: "Lotus by DE BEERS ring in rose gold",
   },
   {
     id: 4,
     name: "Lotus by DE BEERS rose gold diamond pendant",
-    price: "৳6,400",
+    price: "$6,400",
     image: lotusRoseGoldPendant,
     alt: "Lotus by DE BEERS rose gold diamond pendant",
   },
   {
     id: 5,
     name: "Lotus by DE BEERS rose gold diamond sleeper earrings",
-    price: "৳5,900",
+    price: "$5,900",
     image: lotusRoseGoldSleeper,
     alt: "Lotus by DE BEERS rose gold diamond sleeper earrings",
   },
   {
     id: 6,
     name: "Lotus by DE BEERS small rose gold diamond band",
-    price: "৳3,850",
+    price: "$3,850",
     image: lotusRoseGoldBand,
     alt: "Lotus by DE BEERS small rose gold diamond band",
   },
 ];
-
 const IconicPieces = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const isLoggedIn = !!localStorage.getItem("accessToken");

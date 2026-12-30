@@ -92,7 +92,7 @@ const AccountDetailsModal: React.FC<AccountDetailsModalProps> = ({
             <p className="text-[9.5px] tracking-[0.16em] uppercase text-luxury-muted mb-1.5">
               Available Balance
             </p>
-            <p className="text-[15px] font-normal tracking-[0.02em] text-luxury-ink">
+            <p className="text-[15px] font-bold tracking-[0.02em] text-luxury-ink">
               ৳{formatMoney(data.userBalance)}
             </p>
           </div>
@@ -101,7 +101,7 @@ const AccountDetailsModal: React.FC<AccountDetailsModalProps> = ({
             <p className="text-[9.5px] tracking-[0.16em] uppercase text-luxury-muted mb-1.5">
               Daily Profit
             </p>
-            <p className="text-[15px] font-normal tracking-[0.02em] text-[#1F5E3B]">
+            <p className="text-[15px] font-bold tracking-[0.02em] text-[#1F5E3B]">
               ৳{formatMoney(data?.dailyProfit)}
             </p>
           </div>
@@ -111,9 +111,8 @@ const AccountDetailsModal: React.FC<AccountDetailsModalProps> = ({
               Insufficient Balance
             </p>
             <p
-              className={`text-[15px] font-normal tracking-[0.02em] ${
-                hasInsufficient ? "text-[#7A1F2B]" : "text-luxury-ink"
-              }`}
+              className={`text-[15px] font-bold tracking-[0.02em] ${hasInsufficient ? "text-[#7A1F2B]" : "text-luxury-ink"
+                }`}
             >
               ৳{Number(data?.outOfBalance || 0).toFixed(2)}
             </p>
@@ -123,7 +122,7 @@ const AccountDetailsModal: React.FC<AccountDetailsModalProps> = ({
             <p className="text-[9.5px] tracking-[0.16em] uppercase text-luxury-muted mb-1.5">
               Current Order
             </p>
-            <p className="text-[15px] font-normal tracking-[0.02em] text-luxury-ink">
+            <p className="text-[15px] font-bold tracking-[0.02em] text-luxury-ink">
               {data?.completedOrdersCount || 0} / 25
             </p>
           </div>

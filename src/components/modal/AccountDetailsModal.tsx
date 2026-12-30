@@ -131,7 +131,7 @@ const AccountDetailsModal: React.FC<AccountDetailsModalProps> = ({
             <p className="text-[9.5px] tracking-[0.16em] uppercase text-luxury-muted">
               Trial Amount
             </p>
-            <p className="text-[15px] font-normal tracking-[0.02em] text-luxury-ink">
+            <p className="text-[15px] font-bold tracking-[0.02em] text-luxury-ink">
               ৳{formatMoney(data?.trialRoundBalance)}
             </p>
           </div>

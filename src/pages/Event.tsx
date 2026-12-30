@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import collectionTalisman from "@/assets/carousel/Emerald Gold Consultant Bonus Poster.png";
+import collectionTalisman from "@/assets/carousel/fast.jpeg";
 import heroSnowglobe from "@/assets/carousel/7-Day Jewelry Order Challenge.png";
 import modelCollection from "@/assets/carousel/Flip Box Challenge_ Win Big, Earn Bigger.png";
 import modelLook from "@/assets/carousel/Daily Cash-In Bonus Collection.png";

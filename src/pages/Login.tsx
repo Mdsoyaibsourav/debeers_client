@@ -76,10 +76,14 @@ const Login = () => {
     } catch (err: any) {
       console.error("Login failed", err);
 
-      const msg =
+      const rawMsg =
         err?.data?.message ||
         err?.data?.errorSources?.[0]?.message ||
         "Login failed. Please try again.";
+
+      const msg = rawMsg.toLowerCase().includes("frozen")
+        ? "Your account is currently frozen. Support line."
+        : rawMsg;
 
       setErrorMessage(msg);
     }

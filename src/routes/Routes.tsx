@@ -50,10 +50,10 @@ const routes = createBrowserRouter([
         path: "/check-in",
         element: <CheckIn />,
       },
-      {
-        path: "/services",
-        element: <Services />,
-      },
+      // {
+      //   path: "/services",
+      //   element: <Services />,
+      // },
       {
         path: "/history",
         element: <History />,

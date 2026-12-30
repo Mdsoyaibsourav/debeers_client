@@ -34,7 +34,7 @@ const GiftsForHer = () => {
             Dewdrop Necklace in White Gold
           </h3>
           <p className="mt-1 text-[10px] tracking-[0.05em] text-luxury-muted uppercase">
-            $29,650
+            $5900
           </p>
         </Link>
 

@@ -257,7 +257,7 @@ const Navbar = () => {
                     )}
                     <MenuItem
                       icon={<HelpCircle className="h-4 w-4" strokeWidth={1.4} />}
-                      text="Client Services"
+                      text="Help Center"
                       to="/help"
                       onClick={handleMenuItemClick}
                     />

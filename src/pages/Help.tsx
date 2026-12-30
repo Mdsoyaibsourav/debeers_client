@@ -110,7 +110,7 @@ export default function Help() {
               <p>
                 4. Cash Out hours are{" "}
                 <strong className="text-luxury-ink font-medium">
-                  10:00 AM to 10:00 PM
+                  11:00 AM to 11:00 PM
                 </strong>
                 . Only one request is permitted per day.
               </p>

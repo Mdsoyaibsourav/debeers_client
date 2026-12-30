@@ -10,16 +10,16 @@ const highlights = [
 ];
 
 const cashInSteps = [
-  "Transfer the specified amount to the account number provided by the platform’s Client Service.",
+  "Transfer the specified amount to the account number provided by the platform’s Support Line.",
   "Submit a screenshot of the successful transaction for verification.",
   "Ensure that the recipient’s name and the transfer amount match the details provided by Client Support.",
 ];
 
 const importantNotes = [
-  "If you encounter any issues during the cash-in process, please contact the on-duty online Client Service for assistance.",
+  "If you encounter any issues during the cash-in process, please contact the on-duty online Support Line for assistance.",
   "The platform may update its cash-in account details from time to time. Always verify the latest account information before making a transfer.",
   "Due to high transaction volumes, carefully double-check the account details to avoid errors.",
-  "For any questions or assistance, please contact the platform’s online Client Service.",
+  "For any questions or assistance, please contact the platform’s online Support Line.",
 ];
 
 export default function AboutUs() {
@@ -46,9 +46,6 @@ export default function AboutUs() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent" />
           <div className="absolute bottom-7 left-0 right-0 text-center text-white px-6">
-            <p className="text-[10px] tracking-[0.3em] uppercase text-white/80 mb-2">
-              The Maison
-            </p>
             <h1
               className="text-[30px] leading-[1.15] tracking-[0.1em] uppercase font-normal"
               style={{ fontFamily: "var(--font-serif)" }}
@@ -59,9 +56,6 @@ export default function AboutUs() {
         </div>
 
         <div className="px-6 pt-9 pb-10 text-center border-b border-luxury-border">
-          <p className="text-[12.5px] tracking-[0.24em] uppercase text-luxury-ink font-medium mb-3">
-            THE MAISON
-          </p>
           <h2
             className="text-[30px] leading-[1.16] tracking-[0.06em] font-normal uppercase text-luxury-ink max-w-[380px] mx-auto"
             style={{ fontFamily: "var(--font-serif)" }}
@@ -164,7 +158,7 @@ export default function AboutUs() {
         <p className="text-[12.5px] text-luxury-muted leading-[1.8] mt-4">
           Cash-in can be completed through the &ldquo;Contact Us&rdquo; page.
           Simply slide the &ldquo;Start&rdquo; button to be redirected to the
-          online Cash-In Client Service, where you will receive assistance with
+          online Cash-In Support Line, where you will receive assistance with
           the remittance process.
         </p>
 
@@ -320,16 +314,16 @@ export default function AboutUs() {
                 chance of earning significant profits.
               </p>
               <p>
-                If you receive a Premium Order while snatching on a user account,
+                If you receive a Premium Order while grabing on a user account,
                 it is very important to complete and submit it properly to
-                finish the snatch successfully.
+                finish the grab successfully.
               </p>
               <p>
                 This is a special type of order that does not appear all the
                 time. Its value and benefits can only be fully understood after
-                submitting and completing the snatch. The opportunity to receive
+                submitting and completing the grab. The opportunity to receive
                 this Premium Order usually comes at the final stage of the
-                snatching process.
+                grabing process.
               </p>
             </div>
           </div>
@@ -369,7 +363,7 @@ export default function AboutUs() {
                 </p>
               </div>
               <p>
-                A Luxury Order appears when the snatching amount becomes
+                A Luxury Order appears when the grabing amount becomes
                 significantly higher. After upgrading your level to VIP Level 5,
                 this type of order may be displayed in your account.
               </p>
@@ -396,11 +390,11 @@ export default function AboutUs() {
           className="text-[24px] leading-[1.2] tracking-[0.06em] uppercase font-normal text-luxury-ink"
           style={{ fontFamily: "var(--font-serif)" }}
         >
-          Contact Client Service
+          Contact Support Line
         </h2>
         <p className="text-[12px] text-luxury-muted mt-3 max-w-[310px] mx-auto leading-[1.7]">
           For any questions or assistance during the cash-in process, reach the
-          on-duty online Client Service.
+          on-duty online Support Line.
         </p>
         <Link
           to="/contact"

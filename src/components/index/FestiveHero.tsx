@@ -14,7 +14,7 @@ const FestiveHero = () => {
     const video = videoRef.current;
     if (!video) return;
     if (video.paused) {
-      video.play().catch(() => {});
+      video.play().catch(() => { });
     } else {
       video.pause();
     }
@@ -49,11 +49,10 @@ const FestiveHero = () => {
           type="button"
           onClick={togglePlay}
           aria-label={isPlaying ? "Pause video" : "Play video"}
-          className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/90 text-luxury-ink border border-white/80 shadow-sm flex items-center justify-center hover:bg-white transition-all cursor-pointer ${
-            isPlaying
-              ? "opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
-              : "opacity-100"
-          }`}
+          className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/90 text-luxury-ink border border-white/80 shadow-sm flex items-center justify-center hover:bg-white transition-all cursor-pointer ${isPlaying
+            ? "opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+            : "opacity-100"
+            }`}
         >
           {isPlaying ? (
             <Pause className="w-5 h-5" strokeWidth={1.3} />
@@ -67,7 +66,7 @@ const FestiveHero = () => {
       {/* Editorial Text Block */}
       <div className="px-6 pt-9 pb-12 text-center bg-white">
         <p className="text-[12.5px] tracking-[0.24em] uppercase text-luxury-ink font-medium mb-3">
-          GRAB ORDER
+          Gifts
         </p>
         <h1 className="text-[32px] leading-[1.16] tracking-[0.06em] font-normal uppercase text-luxury-ink max-w-[380px] mx-auto">
           Home of the Festive Season

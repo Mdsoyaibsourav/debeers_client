@@ -215,12 +215,12 @@ const Navbar = () => {
 
                   {/* Navigation Links */}
                   <div className="flex-1 overflow-y-auto py-1">
-                    <MenuItem
+                    {/* <MenuItem
                       icon={<Sparkles className="h-4 w-4" strokeWidth={1.4} />}
                       text="Jewellery Collection"
                       to="/product"
                       onClick={handleMenuItemClick}
-                    />
+                    /> */}
                     <MenuItem
                       icon={<Calendar className="h-4 w-4" strokeWidth={1.4} />}
                       text="Private Events"

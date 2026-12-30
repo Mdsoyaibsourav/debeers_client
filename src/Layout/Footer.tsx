@@ -5,11 +5,10 @@ const publicLinks = [
   { label: "Home", to: "/" },
   { label: "Events", to: "/event" },
   { label: "Score", to: "/score" },
-  { label: "Services", to: "/services" },
   { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },
   { label: "Help", to: "/help" },
-  { label: "Sign In", to: "/login" },
+  // { label: "Sign In", to: "/login" },
 ];
 
 const Footer: React.FC = () => {

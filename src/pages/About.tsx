@@ -304,12 +304,12 @@ export default function AboutUs() {
                 className="text-[26px] leading-none text-luxury-ink shrink-0"
                 style={{ fontFamily: "var(--font-serif)" }}
               >
-                6x–7x
+                12x
               </span>
             </div>
             <div className="mt-3 space-y-3 text-[12px] text-luxury-muted leading-[1.8]">
               <p>
-                A Premium Order offers 6x–7x profit opportunities. These orders
+                A Premium Order offers 12x profit opportunities. These orders
                 usually involve higher-value products and provide a greater
                 chance of earning significant profits.
               </p>

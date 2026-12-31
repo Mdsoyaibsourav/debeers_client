@@ -267,7 +267,7 @@ export default function AboutUs() {
                   className="text-[20px] tracking-[0.06em] uppercase font-normal text-luxury-ink mt-1"
                   style={{ fontFamily: "var(--font-serif)" }}
                 >
-                  1. Falcon Order
+                  1. Supreme Order
                 </h3>
               </div>
               <span
@@ -278,7 +278,7 @@ export default function AboutUs() {
               </span>
             </div>
             <p className="text-[12px] text-luxury-muted leading-[1.8] mt-3">
-              A Smart Falcon Order is a reward that allows all Consultant to
+              A Smart Supreme Order is a reward that allows all Consultant to
               earn more profit and is developed by traders, so members and
               Consultant can earn up to 3 times the Incentive. This is very rare
               and Consultant only have Zero (0-2) to two (maximum) chances in

@@ -1,8 +1,9 @@
+import type { ReactNode } from "react";
 import { AlertCircle, X } from "lucide-react";
 
 interface ErrorModalProps {
   isOpen: boolean;
-  message: string;
+  message: ReactNode;
   onClose: () => void;
 }
 

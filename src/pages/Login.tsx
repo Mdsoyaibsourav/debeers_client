@@ -2,7 +2,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import CommonModal from "@/components/Common/CommonModal";
 import { useLoginMutation } from "@/store/api/auth/authApi";
@@ -41,7 +41,7 @@ const Login = () => {
     title: "",
     content: "",
   });
-  const [errorMessage, setErrorMessage] = useState("");
+  const [errorMessage, setErrorMessage] = useState<ReactNode>("");
 
   const openModal = (title: string, content: string) => {
     setModalConfig({ isOpen: true, title, content });
@@ -81,9 +81,21 @@ const Login = () => {
         err?.data?.errorSources?.[0]?.message ||
         "Login failed. Please try again.";
 
-      const msg = rawMsg.toLowerCase().includes("frozen")
-        ? "Your account is currently frozen. Support line."
-        : rawMsg;
+      const msg: ReactNode = rawMsg.toLowerCase().includes("frozen") ? (
+        <>
+          Your account is currently frozen.{" "}
+          <Link
+            to="/help"
+            onClick={() => setErrorMessage("")}
+            className="underline font-medium text-luxury-ink hover:opacity-75 transition-opacity"
+          >
+            Support line
+          </Link>
+          .
+        </>
+      ) : (
+        rawMsg
+      );
 
       setErrorMessage(msg);
     }
